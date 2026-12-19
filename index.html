@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minerva HCs 互動思考學院｜AI 問題拆解與 Skill 技能庫</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Mermaid.js 視覺化圖表引擎 -->
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- JSZip 封裝下載套件 -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script>
+        mermaid.initialize({
+            startOnLoad: false,
+            theme: 'base',
+            themeVariables: {
+                primaryColor: '#eef5f0',
+                primaryTextColor: '#102421',
+                primaryBorderColor: '#1b5c50',
+                lineColor: '#36544e',
+                secondaryColor: '#f4fae1',
+                tertiaryColor: '#ffffff',
+                fontFamily: 'Inter, Noto Sans TC, sans-serif'
+            },
+            flowchart: { curve: 'basis', htmlLabels: true }
+        });
+
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#f6f7f2',
+                        forest: {
+                            950: '#0a1816',
+                            900: '#102421',
+                            800: '#163530',
+                            700: '#1b5c50',
+                            600: '#247364',
+                            100: '#dcece6',
+                            50: '#eef5f0',
+                        },
+                        limeglow: {
+                            400: '#c8ec5b',
+                            300: '#d9f97e',
+                            100: '#f4fae1',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f6f7f2;
+            color: #102421;
+        }
+        .highlight-underline {
+            background-image: linear-gradient(transparent 62%, #d9f97e 62%, #d9f97e 94%, transparent 94%);
+            padding: 0 4px;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-limeglow-300 selection:text-forest-900">
+
+    <!-- ==================== 會員登入 / 註冊閘門 (Auth Gate) ==================== -->
+    <div id="auth-gate" class="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-cream">
+        <div class="w-full max-w-5xl bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 fade-in">
+            <!-- 左側品牌視覺區 -->
+            <div class="lg:col-span-5 bg-forest-900 text-white p-8 sm:p-10 flex flex-col justify-between space-y-8 relative overflow-hidden">
+                <div class="space-y-6 relative z-10">
+                    <div class="flex items-center gap-3">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+                             onerror="this.onerror=null;this.src='https://placehold.co/80x80/1b5c50/d9f97e?text=HC';"
+                             alt="Minerva HCs Logo" class="w-12 h-12 rounded-2xl object-cover bg-white/10 p-1 shadow-md">
+                        <div>
+                            <h1 class="font-bold text-lg leading-tight">Minerva HCs 思考學院</h1>
+                            <p class="text-xs text-limeglow-300 font-medium">AI 問題拆解 × Skill 技能庫 SaaS</p>
+                        </div>
+                    </div>
+                    <div class="space-y-3 pt-2">
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-limeglow-300 text-[11px] font-bold tracking-wider uppercase">
+                            MEMBER AUTH GATE
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-bold leading-snug">
+                            將 24 種密涅瓦思考習慣，變成你的<span class="text-limeglow-300">問題拆解武器庫</span>。
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            登入後即可完整存取「思考習慣圖鑑」、「全域思維關係圖」、「AI 問題拆解實驗室」與「標準化 Skill 技能庫（支援 Word / PDF 匯出）」。
+                        </p>
+                    </div>
+                </div>
+                <div class="relative z-10 flex items-center gap-3 pt-4 border-t border-white/10">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+                         onerror="this.onerror=null;this.src='https://placehold.co/64x64/1b5c50/ffffff?text=TONY';"
+                         alt="TONY 楊文澤老師" class="w-11 h-11 rounded-full object-cover border-2 border-limeglow-300">
+                    <div class="text-xs">
+                        <p class="font-bold text-white">TONY 楊文澤 老師</p>
+                        <p class="text-slate-300">資深數位行銷科技顧問 · AI 創作者</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側表單區 -->
+            <div class="lg:col-span-7 p-8 sm:p-10 flex flex-col justify-center space-y-6">
+                <!-- 切換 Tab -->
+                <div class="flex p-1 bg-cream rounded-2xl border border-stone-200 w-full max-w-xs">
+                    <button type="button" id="auth-tab-login" onclick="switchAuthMode('login')" class="flex-1 py-2 rounded-xl text-sm font-bold transition-all bg-forest-900 text-white shadow-sm">會員登入</button>
+                    <button type="button" id="auth-tab-register" onclick="switchAuthMode('register')" class="flex-1 py-2 rounded-xl text-sm font-bold transition-all text-forest-900/70 hover:text-forest-900">註冊新帳號</button>
+                </div>
+
+                <!-- 提示訊息框 -->
+                <div id="auth-message" class="hidden rounded-2xl p-4 text-xs sm:text-sm font-medium border leading-relaxed"></div>
+
+                <!-- 登入表單 -->
+                <form id="login-form" onsubmit="handleEmailLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-forest-900 mb-1.5">電子郵件 (Email)</label>
+                        <input type="email" id="login-email" required placeholder="請輸入註冊信箱" class="w-full px-4 py-3 rounded-xl border border-stone-200 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-forest-700">
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-bold text-forest-900">密碼</label>
+                            <button type="button" onclick="openResetModal()" class="text-xs font-semibold text-forest-700 hover:underline">忘記密碼？</button>
+                        </div>
+                        <div class="relative">
+                            <input type="password" id="login-password" required placeholder="請輸入密碼" class="w-full pl-4 pr-11 py-3 rounded-xl border border-stone-200 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-forest-700">
+                            <button type="button" onclick="togglePassword('login-password', 'login-eye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-forest-900 p-1">
+                                <i id="login-eye" class="ph-bold ph-eye text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="submit" id="login-submit-btn" class="w-full py-3.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm transition-all shadow-sm">
+                        登入平台
+                    </button>
+                </form>
+
+                <!-- 註冊表單 -->
+                <form id="register-form" onsubmit="handleEmailRegister(event)" class="hidden space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-forest-900 mb-1.5">真實姓名</label>
+                            <input type="text" id="reg-name" required placeholder="例如：王小明" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-forest-700">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-forest-900 mb-1.5">會員身分選擇</label>
+                            <select id="reg-identity" required class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-forest-700">
+                                <option value="TONY老師學員">TONY老師學員</option>
+                                <option value="非學員(一般訪客)">非學員(一般訪客)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-forest-900 mb-1.5">電子郵件 (Email)</label>
+                        <input type="email" id="reg-email" required placeholder="將寄送驗證信至此信箱" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-forest-700">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-forest-900 mb-1.5">設定密碼（至少 6 碼）</label>
+                        <div class="relative">
+                            <input type="password" id="reg-password" required minlength="6" placeholder="請設定密碼" class="w-full pl-4 pr-11 py-2.5 rounded-xl border border-stone-200 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-forest-700">
+                            <button type="button" onclick="togglePassword('reg-password', 'reg-eye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-forest-900 p-1">
+                                <i id="reg-eye" class="ph-bold ph-eye text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-start gap-2">
+                        <i class="ph-fill ph-warning-circle text-amber-600 text-base shrink-0 mt-0.5"></i>
+                        <span>溫馨提醒：註冊確認信有時會跑到「垃圾郵件匣」，請記得前往確認唷！</span>
+                    </div>
+                    <button type="submit" id="reg-submit-btn" class="w-full py-3.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-bold text-sm transition-all shadow-sm">
+                        立即註冊並發送驗證信
+                    </button>
+                </form>
+
+                <!-- 分隔線 -->
+                <div class="relative flex items-center py-1">
+                    <div class="flex-grow border-t border-stone-200"></div>
+                    <span class="shrink mx-3 text-xs text-stone-400 font-medium">或使用快速登入</span>
+                    <div class="flex-grow border-t border-stone-200"></div>
+                </div>
+
+                <!-- Google 登入 -->
+                <button type="button" onclick="handleGoogleLogin()" class="w-full py-3 rounded-xl bg-white hover:bg-stone-50 border border-stone-300 text-forest-900 font-bold text-sm transition-all shadow-sm flex items-center justify-center gap-2.5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    使用 Google 帳號登入
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 忘記密碼 Modal -->
+    <div id="reset-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-forest-950/60 backdrop-blur-sm" onclick="if(event.target===this) closeResetModal()">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-bold text-forest-900">重設密碼</h3>
+                <button onclick="closeResetModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">請輸入您註冊時使用的電子郵件，系統將寄送密碼重設連結給您。</p>
+            <input type="email" id="reset-email" placeholder="請輸入註冊 Email" class="w-full px-4 py-2.5 rounded-xl border border-stone-200 bg-cream text-sm focus:outline-none focus:ring-2 focus:ring-forest-700">
+            <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 flex items-start gap-2">
+                <i class="ph-fill ph-warning-circle text-amber-600 text-base shrink-0 mt-0.5"></i>
+                <span>溫馨提醒：註冊確認信有時會跑到「垃圾郵件匣」，請記得前往確認唷！</span>
+            </div>
+            <button onclick="handlePasswordReset()" class="w-full py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-bold text-sm">寄送重設密碼信</button>
+        </div>
+    </div>
+
+    <!-- ==================== 主應用程式區塊 (登入後顯示) ==================== -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col">
+        <!-- 頂部導覽列 -->
+        <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stone-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16 gap-3">
+                    <!-- Logo -->
+                    <div class="flex items-center gap-3 cursor-pointer shrink-0" onclick="switchTab('library')">
+                        <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1785039560457_1.png?alt=media&token=19b27497-4101-4436-bc80-b299741b7984"
+                             onerror="this.onerror=null;this.src='https://placehold.co/72x72/1b5c50/d9f97e?text=HC';"
+                             alt="Minerva HCs Logo" class="w-9 h-9 rounded-xl object-cover shadow-sm bg-white p-0.5">
+                        <div class="hidden sm:block">
+                            <h1 class="font-bold text-forest-900 text-base leading-tight">Minerva HCs 思考學院</h1>
+                            <p class="text-[11px] text-forest-700 font-medium flex items-center gap-1">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 思考習慣 × AI 拆解 × Skill 技能庫
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 導覽切換頁籤與會員按鈕 -->
+                    <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar">
+                        <button onclick="switchTab('library')" id="nav-library" class="nav-btn px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap bg-forest-900 text-white">
+                            <i class="ph-bold ph-books text-base"></i><span>框架圖鑑</span>
+                        </button>
+                        <button onclick="switchTab('map')" id="nav-map" class="nav-btn px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap text-forest-900/70 hover:bg-forest-50">
+                            <i class="ph-bold ph-git-fork text-base"></i><span>思維關係圖</span>
+                        </button>
+                        <button onclick="switchTab('lab')" id="nav-lab" class="nav-btn px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap text-forest-900/70 hover:bg-forest-50">
+                            <i class="ph-bold ph-sparkle text-base"></i><span>AI 拆解實驗室</span>
+                        </button>
+                        <button onclick="switchTab('skills')" id="nav-skills" class="nav-btn px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap text-forest-900/70 hover:bg-forest-50">
+                            <i class="ph-bold ph-lightning text-base"></i><span>我的 Skill 庫</span>
+                            <span id="skill-count-badge" class="ml-0.5 px-1.5 py-0.5 text-[10px] rounded-full bg-limeglow-300 text-forest-900 font-bold">0</span>
+                        </button>
+                        <button onclick="openCreatorModal()" class="px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-forest-900/80 hover:bg-forest-50 transition-all flex items-center gap-1 whitespace-nowrap">
+                            <i class="ph-bold ph-user-circle text-base text-forest-700"></i><span class="hidden md:inline">TONY 顧問簡介</span>
+                        </button>
+                        <button onclick="openApiKeyModal()" id="header-apikey-btn" class="px-3 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 transition-all flex items-center gap-1.5 whitespace-nowrap">
+                            <i class="ph-bold ph-key text-base"></i><span id="header-apikey-text" class="hidden sm:inline">設定 API Key</span>
+                        </button>
+                        <!-- Admin 按鈕 (預設隱藏) -->
+                        <button id="admin-nav-btn" onclick="openAdminDashboard()" class="hidden px-3 py-2 rounded-full text-xs sm:text-sm font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 transition-all flex items-center gap-1.5 whitespace-nowrap">
+                            <i class="ph-bold ph-shield-star text-base"></i><span>進入管理後台</span>
+                        </button>
+                        <button onclick="handleLogout()" class="px-3 py-2 rounded-full text-xs sm:text-sm font-semibold text-stone-600 hover:bg-red-50 hover:text-red-700 transition-all flex items-center gap-1 whitespace-nowrap" title="登出">
+                            <i class="ph-bold ph-sign-out text-base"></i><span id="header-user-name" class="hidden lg:inline max-w-[90px] truncate">登出</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- 主內容區 -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+            <!-- 視圖 1：HCs 框架圖鑑 -->
+            <section id="view-library" class="fade-in space-y-8">
+                <!-- Hero 雙欄主視覺 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-100 border border-forest-700/15 text-[11px] sm:text-xs font-bold tracking-wide text-forest-700 uppercase">
+                            MINERVA HCs · 思考習慣與基礎概念實戰學院
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-forest-900 leading-[1.22]">
+                            先建好思考習慣庫，<br>
+                            <span class="highlight-underline">再串聯 AI 拆解與 Skill 閉環。</span>
+                        </h2>
+                        <p class="text-sm sm:text-base text-forest-900/75 leading-relaxed max-w-2xl">
+                            完整收錄密涅瓦大學四大核心能力底下的 <strong>24 種代表性 HCs</strong>。結合視覺化 Mermaid 流程圖、AI 問題拆解實驗室與標準化 <strong>Skill 技能庫</strong>（支援匯出 Word / PDF），讓高階思考變成可隨時調用的肌肉記憶。
+                        </p>
+                        <div class="pt-1 flex flex-wrap gap-3">
+                            <button onclick="document.getElementById('catalog-anchor').scrollIntoView({behavior:'smooth'})" class="px-5 py-3 rounded-xl bg-forest-900 hover:bg-forest-800 text-white font-semibold text-sm transition-all flex items-center gap-2 shadow-sm">
+                                <i class="ph-bold ph-books text-limeglow-300"></i> 研讀四大能力圖鑑 ↓
+                            </button>
+                            <button onclick="switchTab('lab')" class="px-5 py-3 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-semibold text-sm transition-all flex items-center gap-2 shadow-sm">
+                                <i class="ph-bold ph-sparkle text-limeglow-300"></i> 前往 AI 拆解實驗室
+                            </button>
+                            <button onclick="switchTab('map')" class="px-5 py-3 rounded-xl bg-white hover:bg-forest-50 text-forest-900 border border-stone-200 font-semibold text-sm transition-all flex items-center gap-2 shadow-sm">
+                                <i class="ph-bold ph-git-fork text-forest-700"></i> 全域思維閉環圖
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 右側深墨綠進度總覽卡 -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-forest-900 rounded-3xl p-6 text-white shadow-xl border border-forest-800 space-y-5">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="text-[10px] font-bold tracking-widest text-emerald-300 uppercase">FOUR CORNERSTONES</p>
+                                    <h3 class="text-lg font-bold mt-0.5">四大思考核心能力總覽</h3>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-limeglow-300 text-forest-900 text-xs font-bold shrink-0">
+                                    24 項框架
+                                </span>
+                            </div>
+                            <div class="divide-y divide-white/10 text-xs sm:text-sm">
+                                <div onclick="jumpToCategory('critical')" class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/5 px-2 -mx-2 rounded-xl transition-colors">
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-white truncate"><span class="text-limeglow-300 font-mono mr-1.5">01</span> 批判性思考</p>
+                                        <p class="text-[11px] text-slate-300 truncate mt-0.5">#evidencebased · #fallacies · #gaps · #biasidentification</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-limeglow-300 text-forest-900 text-[11px] font-bold shrink-0">6 項</span>
+                                </div>
+                                <div onclick="jumpToCategory('creative')" class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/5 px-2 -mx-2 rounded-xl transition-colors">
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-white truncate"><span class="text-limeglow-300 font-mono mr-1.5">02</span> 創意思考</p>
+                                        <p class="text-[11px] text-slate-300 truncate mt-0.5">#rightproblem · #constraints · #breakitdown · #analogies</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-100 text-[11px] font-bold shrink-0">6 項</span>
+                                </div>
+                                <div onclick="jumpToCategory('communication')" class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/5 px-2 -mx-2 rounded-xl transition-colors">
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-white truncate"><span class="text-limeglow-300 font-mono mr-1.5">03</span> 有效溝通</p>
+                                        <p class="text-[11px] text-slate-300 truncate mt-0.5">#audience · #thesis · #visuals · #composition</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-100 text-[11px] font-bold shrink-0">6 項</span>
+                                </div>
+                                <div onclick="jumpToCategory('interaction')" class="py-3 flex items-center justify-between gap-3 cursor-pointer hover:bg-white/5 px-2 -mx-2 rounded-xl transition-colors">
+                                    <div class="min-w-0">
+                                        <p class="font-bold text-white truncate"><span class="text-limeglow-300 font-mono mr-1.5">04</span> 有效互動</p>
+                                        <p class="text-[11px] text-slate-300 truncate mt-0.5">#multipleagents · #powerdynamics · #negotiate</p>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-full bg-white/10 text-emerald-100 text-[11px] font-bold shrink-0">6 項</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 圖鑑標題 -->
+                <div id="catalog-anchor" class="pt-4 border-t border-stone-200 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <p class="text-[11px] font-bold tracking-widest text-forest-700 uppercase">SECTION 01 · HABITS OF MIND CATALOG</p>
+                        <h3 class="text-xl sm:text-2xl font-bold text-forest-900">思考習慣框架圖鑑（點開查看 Mermaid 流程圖）</h3>
+                    </div>
+                    <span id="hc-result-count" class="text-xs font-semibold text-forest-700 bg-forest-50 px-3 py-1 rounded-full border border-forest-100 self-start sm:self-auto">顯示 24 項框架</span>
+                </div>
+
+                <!-- 單一乾淨的篩選與搜尋列 -->
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-stretch md:items-center bg-white p-4 rounded-2xl border border-stone-200 shadow-sm">
+                    <div class="flex flex-wrap gap-2" id="category-filters">
+                        <button onclick="filterHCs('all')" data-cat="all" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all">全部 (24)</button>
+                        <button onclick="filterHCs('critical')" data-cat="critical" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-50 text-forest-700 hover:bg-forest-100 transition-all">批判性思考 (6)</button>
+                        <button onclick="filterHCs('creative')" data-cat="creative" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-50 text-forest-700 hover:bg-forest-100 transition-all">創意思考 (6)</button>
+                        <button onclick="filterHCs('communication')" data-cat="communication" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-50 text-forest-700 hover:bg-forest-100 transition-all">有效溝通 (6)</button>
+                        <button onclick="filterHCs('interaction')" data-cat="interaction" class="filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-50 text-forest-700 hover:bg-forest-100 transition-all">有效互動 (6)</button>
+                    </div>
+                    <div class="relative w-full md:w-72">
+                        <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-forest-700/60 text-lg"></i>
+                        <input type="text" id="hc-search" oninput="renderHCs()" placeholder="搜尋 #標籤 或關鍵字..." class="w-full pl-9 pr-4 py-2 rounded-xl border border-stone-200 text-sm text-forest-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-forest-700 bg-cream transition-all">
+                    </div>
+                </div>
+
+                <!-- HC 卡片網格 -->
+                <div id="hc-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </section>
+
+            <!-- 視圖 2：思維關係圖 -->
+            <section id="view-map" class="hidden fade-in space-y-6">
+                <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5">
+                    <div class="space-y-1.5">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-50 text-forest-700 text-xs font-bold border border-forest-100">
+                            <i class="ph-bold ph-graph"></i> 系統全局視角
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-forest-900">四大核心能力如何協同解決複雜問題？</h2>
+                        <p class="text-sm text-forest-900/75 leading-relaxed max-w-3xl">
+                            點擊下方圖表即可開啟<strong>全螢幕高解析放大檢視</strong>。這張閉環圖展示了如何依序調用「創意思考 → 批判性思考 → 有效互動 → 有效溝通」，最後將解法沉澱為專屬 <strong>Skill</strong>。
+                        </p>
+                    </div>
+
+                    <div class="bg-cream rounded-2xl border border-stone-200 p-4 sm:p-6 overflow-x-auto flex flex-col items-center group cursor-zoom-in relative" onclick="openDiagramZoom('global-mermaid-diagram', '四大核心能力協同閉環圖')">
+                        <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-semibold text-forest-700 shadow-sm flex items-center gap-1">
+                            <i class="ph-bold ph-magnifying-glass-plus"></i> 點擊放大
+                        </span>
+                        <div id="global-mermaid-diagram" class="w-full flex justify-center min-w-[600px]"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-forest-50 text-forest-700 flex items-center justify-center"><i class="ph-bold ph-compass text-xl"></i></div>
+                        <h3 class="font-bold text-forest-900">情境 A：問題模糊、不知從何下手</h3>
+                        <p class="text-xs text-forest-900/70 leading-relaxed">優先釐清根因與邊界，避免用高效率解決錯誤的問題。</p>
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold text-forest-700 pt-1">
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#rightproblem</span><span>→</span>
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#constraints</span><span>→</span>
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#breakitdown</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-limeglow-100 text-forest-900 flex items-center justify-center"><i class="ph-bold ph-shield-check text-xl"></i></div>
+                        <h3 class="font-bold text-forest-900">情境 B：決策風險高、資訊雜亂</h3>
+                        <p class="text-xs text-forest-900/70 leading-relaxed">過濾邏輯漏洞與偏誤，盤點還沒掌握的關鍵拼圖。</p>
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold text-forest-700 pt-1">
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#evidencebased</span><span>→</span>
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#gaps</span><span>→</span>
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#biasidentification</span>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm space-y-3">
+                        <div class="w-10 h-10 rounded-xl bg-stone-100 text-forest-900 flex items-center justify-center"><i class="ph-bold ph-users-three text-xl"></i></div>
+                        <h3 class="font-bold text-forest-900">情境 C：推行變革卡關、團隊對立</h3>
+                        <p class="text-xs text-forest-900/70 leading-relaxed">看懂每個角色的顧慮與權力結構，用雙贏溝通破局。</p>
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-mono font-bold text-forest-700 pt-1">
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#multipleagents</span><span>→</span>
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#powerdynamics</span><span>→</span>
+                            <span class="px-2 py-1 rounded-lg bg-forest-50">#audience</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 視圖 3：AI 問題拆解實驗室 -->
+            <section id="view-lab" class="hidden fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- 左欄：輸入區 -->
+                    <div class="lg:col-span-5 space-y-5">
+                        <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-forest-900 text-limeglow-300 flex items-center justify-center">
+                                    <i class="ph-bold ph-magic-wand text-xl"></i>
+                                </div>
+                                <div>
+                                    <h2 class="text-lg font-bold text-forest-900">AI 問題拆解實驗室</h2>
+                                    <p class="text-xs text-stone-500">描述你的難題，AI 將組合多種 HCs 幫你拆解</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="problem-input" class="block text-sm font-bold text-forest-900 mb-2">你目前遇到的問題或挑戰是什麼？</label>
+                                <textarea id="problem-input" rows="5" class="w-full rounded-2xl border border-stone-200 p-4 text-sm text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-700 bg-cream resize-none" placeholder="例如：公司想推動內部員工使用 AI 工具提升效率，但資深主管擔心資安與學習成本，基層員工則怕被取代而不願配合，整個專案陷入僵局，該如何破局？"></textarea>
+                            </div>
+
+                            <div class="space-y-2">
+                                <p class="text-xs font-semibold text-stone-500">快速帶入範例情境：</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="fillExample('ai')" class="text-xs px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-800 font-medium transition-colors">🏢 企業導入 AI 推動僵局</button>
+                                    <button onclick="fillExample('course')" class="text-xs px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-800 font-medium transition-colors">🎓 學生作業用 AI 代寫</button>
+                                    <button onclick="fillExample('career')" class="text-xs px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-800 font-medium transition-colors">🔄 跨部門專案總是延期</button>
+                                </div>
+                            </div>
+
+                            <button id="analyze-btn" onclick="analyzeProblemWithAI()" class="w-full py-3.5 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-semibold text-sm transition-all shadow-sm flex items-center justify-center gap-2">
+                                <i class="ph-bold ph-sparkle text-limeglow-300 text-lg"></i>
+                                <span>分析問題並推薦 HC 組合</span>
+                            </button>
+                        </div>
+
+                        <!-- BYOK: 學員自帶 API Key 快捷卡片 -->
+                        <div class="bg-white rounded-2xl p-4 border border-stone-200 shadow-sm flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <p class="text-xs font-bold text-forest-900 flex items-center gap-1.5">
+                                    <i class="ph-bold ph-key text-forest-700"></i>
+                                    <span id="lab-apikey-status">尚未設定個人 Gemini API Key</span>
+                                </p>
+                                <p class="text-[11px] text-stone-500 mt-0.5 truncate">金鑰僅存於您的瀏覽器本機，用於即時 AI 拆解</p>
+                            </div>
+                            <button onclick="openApiKeyModal()" class="px-3 py-1.5 rounded-lg bg-forest-900 hover:bg-forest-800 text-limeglow-300 text-xs font-bold shrink-0 transition-colors">
+                                設定 / 申請
+                            </button>
+                        </div>
+
+                        <div class="bg-limeglow-100/80 rounded-2xl p-5 border border-limeglow-400/50 space-y-2">
+                            <h3 class="text-sm font-bold text-forest-900 flex items-center gap-1.5">
+                                <i class="ph-fill ph-lightbulb text-forest-700"></i> 為什麼要「組合多個」HCs？
+                            </h3>
+                            <p class="text-xs text-forest-900/80 leading-relaxed">
+                                真實世界的難題很少單靠一個框架就能解決。通常需要用 <strong>#rightproblem</strong> 找根因、用 <strong>#constraints</strong> 劃邊界、用 <strong>#multipleagents</strong> 處理人，最後用 <strong>#thesis</strong> 清楚溝通。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 右欄：結果區 -->
+                    <div class="lg:col-span-7">
+                        <div id="lab-placeholder" class="h-full min-h-[380px] bg-white rounded-3xl border border-dashed border-stone-300 flex flex-col items-center justify-center p-8 text-center space-y-3">
+                            <div class="w-16 h-16 rounded-2xl bg-forest-50 flex items-center justify-center text-forest-700">
+                                <i class="ph-duotone ph-graph text-3xl"></i>
+                            </div>
+                            <h3 class="font-bold text-forest-900">等待輸入問題</h3>
+                            <p class="text-sm text-stone-500 max-w-md">在左側寫下你遇到的挑戰，AI 將挑選最適合的密涅瓦思考習慣組合，產出視覺化路徑圖、拆解步驟，以及可匯出 Word / PDF 的標準 Skill 檔案。</p>
+                        </div>
+
+                        <div id="lab-loading" class="hidden h-full min-h-[380px] bg-white rounded-3xl border border-stone-200 flex flex-col items-center justify-center p-8 text-center space-y-4">
+                            <div class="w-12 h-12 border-4 border-forest-100 border-t-forest-700 rounded-full animate-spin"></div>
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-forest-900">AI 正在配對 HCs 思維模型...</h3>
+                                <p class="text-xs text-stone-500">正在分析核心癥結、限制條件與最適合的框架組合</p>
+                            </div>
+                        </div>
+
+                        <div id="lab-result" class="hidden bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-6 fade-in">
+                            <div class="space-y-3 border-b border-stone-100 pb-5">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-forest-700">AI 診斷報告與拆解藍圖</span>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button onclick="exportSkillToZip(currentAnalysis)" class="px-3 py-1.5 rounded-lg bg-limeglow-300 hover:bg-limeglow-400 text-forest-900 border border-limeglow-400 text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
+                                            <i class="ph-bold ph-file-zip"></i> 下載 ZIP 套件
+                                        </button>
+                                        <button onclick="exportAnalysisToWord(currentAnalysis)" class="px-3 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 text-xs font-bold flex items-center gap-1 transition-colors">
+                                            <i class="ph-bold ph-file-doc"></i> 下載 Word
+                                        </button>
+                                        <button onclick="exportAnalysisToPDF(currentAnalysis)" class="px-3 py-1.5 rounded-lg bg-stone-100 hover:bg-stone-200 text-forest-900 border border-stone-300 text-xs font-bold flex items-center gap-1 transition-colors">
+                                            <i class="ph-bold ph-file-pdf"></i> 匯出 PDF
+                                        </button>
+                                        <button onclick="saveCurrentAsSkill()" class="px-3.5 py-1.5 rounded-lg bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold flex items-center gap-1 transition-colors">
+                                            <i class="ph-bold ph-bookmark-simple text-limeglow-300"></i> 存成我的 Skill
+                                        </button>
+                                    </div>
+                                </div>
+                                <h3 id="res-title" class="text-xl font-bold text-forest-900"></h3>
+                                <p id="res-diagnosis" class="text-sm text-forest-900/75 leading-relaxed"></p>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h4 class="text-sm font-bold text-forest-900 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-stack text-forest-700"></i> 建議調用的 HC 思考習慣組合
+                                </h4>
+                                <div id="res-hcs" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h4 class="text-sm font-bold text-forest-900 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-git-branch text-forest-700"></i> 思考習慣協同拆解路徑圖
+                                </h4>
+                                <div class="bg-cream rounded-2xl border border-stone-200 p-4 overflow-x-auto flex flex-col items-center group cursor-zoom-in relative" onclick="openDiagramZoom('res-mermaid', 'AI 思考習慣協同拆解路徑圖')">
+                                    <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white border border-stone-200 text-[11px] font-semibold text-forest-700 shadow-sm flex items-center gap-1">
+                                        <i class="ph-bold ph-magnifying-glass-plus"></i> 點擊放大
+                                    </span>
+                                    <div id="res-mermaid" class="w-full flex justify-center min-w-[400px]"></div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3">
+                                <h4 class="text-sm font-bold text-forest-900 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-list-checks text-forest-700"></i> 問題拆解步驟（Step-by-Step）
+                                </h4>
+                                <div id="res-steps" class="space-y-3"></div>
+                            </div>
+
+                            <div class="bg-cream rounded-2xl p-4 border border-stone-200 space-y-2">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <span class="text-xs font-bold text-forest-900 flex items-center gap-1.5">
+                                        <i class="ph-bold ph-terminal-window text-forest-700"></i> 標準化 Skill Prompt 模板（含原創授權聲明與「開始」選單）
+                                    </span>
+                                    <button onclick="copyPromptTemplate()" class="text-xs font-bold text-forest-700 hover:text-forest-900 flex items-center gap-1">
+                                        <i class="ph-bold ph-copy"></i> 複製完整 Skill
+                                    </button>
+                                </div>
+                                <p id="res-prompt" class="text-xs text-forest-900/80 font-mono leading-relaxed whitespace-pre-wrap"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 視圖 4：我的 Skill 技能庫 -->
+            <section id="view-skills" class="hidden fade-in space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-stone-200 shadow-sm">
+                    <div class="space-y-1">
+                        <h2 class="text-xl font-bold text-forest-900 flex items-center gap-2">
+                            <i class="ph-fill ph-lightning text-forest-700"></i> 我的思考技能庫（Saved Skills）
+                        </h2>
+                        <p class="text-sm text-stone-500">所有儲存的 Skills 皆內建 TONY 楊文澤老師原創聲明與「開始」引導選單，並可隨時匯出 Word 或 PDF。</p>
+                    </div>
+                    <button onclick="switchTab('lab')" class="px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-sm shrink-0">
+                        <i class="ph-bold ph-plus text-limeglow-300"></i> 新增拆解並存檔
+                    </button>
+                </div>
+
+                <div id="skills-empty" class="bg-white rounded-3xl border border-dashed border-stone-300 p-12 text-center space-y-3">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-forest-50 text-forest-700 flex items-center justify-center">
+                        <i class="ph-duotone ph-lightning text-3xl"></i>
+                    </div>
+                    <h3 class="font-bold text-forest-900">你的技能庫目前還是空的</h3>
+                    <p class="text-sm text-stone-500 max-w-sm mx-auto">前往「AI 拆解實驗室」輸入問題，並點擊「存成我的 Skill」，就能建立屬於你的思考武器庫。</p>
+                </div>
+
+                <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+            </section>
+
+        </main>
+
+        <!-- 頁尾（已更新專屬版權宣言） -->
+        <footer class="border-t border-stone-200 bg-white mt-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+                <p>© 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.</p>
+                <button onclick="openCreatorModal()" class="text-forest-700 font-semibold hover:underline">查看創作者 TONY 楊文澤老師簡介</button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== 專屬管理者後台 Modal (Admin Dashboard) ==================== -->
+    <div id="admin-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-3 sm:p-6 bg-forest-950/75 backdrop-blur-sm">
+        <div class="bg-cream rounded-3xl max-w-7xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden fade-in border border-stone-200">
+            <!-- Header -->
+            <div class="bg-forest-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-400/20 text-amber-300 flex items-center justify-center"><i class="ph-bold ph-shield-star text-2xl"></i></div>
+                    <div>
+                        <h3 class="text-lg font-bold">管理者後台（Admin Dashboard）</h3>
+                        <p class="text-xs text-slate-300">最高權限系統創作者專用｜會員管理、CSV 匯出與 AI 營運分析報告</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="exportMembersCSV()" class="px-3.5 py-2 rounded-xl bg-limeglow-300 hover:bg-limeglow-400 text-forest-900 text-xs font-bold flex items-center gap-1.5 shadow-sm">
+                        <i class="ph-bold ph-file-csv text-base"></i> 匯出 CSV
+                    </button>
+                    <button onclick="closeAdminDashboard()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center"><i class="ph-bold ph-x text-lg"></i></button>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
+                <!-- AI 分析報告區（可設定起訖時間、輸出 Word） -->
+                <div class="bg-white rounded-2xl p-5 border border-stone-200 shadow-sm space-y-4">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div class="space-y-1">
+                            <h4 class="text-sm font-bold text-forest-900 flex items-center gap-1.5"><i class="ph-bold ph-chart-line-up text-forest-700"></i> 會員 AI 營運分析報告</h4>
+                            <p class="text-xs text-stone-500">設定起訖時間區間，系統將自動統計註冊人數、學員比例與登入活躍度並產出報告</p>
+                        </div>
+                        <div class="flex flex-wrap items-end gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-stone-500 mb-1">開始日期</label>
+                                <input type="date" id="report-start-date" class="px-3 py-1.5 rounded-lg border border-stone-200 text-xs bg-cream">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-stone-500 mb-1">結束日期</label>
+                                <input type="date" id="report-end-date" class="px-3 py-1.5 rounded-lg border border-stone-200 text-xs bg-cream">
+                            </div>
+                            <button onclick="generateAdminAIReport()" class="px-3.5 py-2 rounded-lg bg-forest-700 hover:bg-forest-600 text-white text-xs font-bold flex items-center gap-1">
+                                <i class="ph-bold ph-sparkle text-limeglow-300"></i> 產出 AI 分析報告
+                            </button>
+                            <button onclick="exportAdminReportToWord()" id="admin-report-word-btn" class="hidden px-3.5 py-2 rounded-lg bg-forest-900 hover:bg-forest-800 text-white text-xs font-bold flex items-center gap-1">
+                                <i class="ph-bold ph-file-doc text-limeglow-300"></i> 輸出 Word 檔
+                            </button>
+                        </div>
+                    </div>
+                    <div id="admin-report-output" class="hidden bg-cream rounded-xl p-4 border border-stone-200 text-xs text-forest-900 leading-relaxed whitespace-pre-wrap"></div>
+                </div>
+
+                <!-- 會員名單表格 -->
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                    <div class="px-5 py-3.5 border-b border-stone-100 flex items-center justify-between">
+                        <h4 class="text-sm font-bold text-forest-900">註冊會員總覽（共 <span id="admin-total-count">0</span> 人）</h4>
+                        <button onclick="loadAdminUsers()" class="text-xs font-semibold text-forest-700 hover:underline flex items-center gap-1"><i class="ph-bold ph-arrows-clockwise"></i> 重新整理</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-forest-50 text-forest-900 font-bold border-b border-stone-200">
+                                <tr>
+                                    <th class="px-4 py-3">真實姓名</th>
+                                    <th class="px-4 py-3">身分</th>
+                                    <th class="px-4 py-3">信箱 (Email)</th>
+                                    <th class="px-4 py-3">註冊時間</th>
+                                    <th class="px-4 py-3 text-center">登入次數</th>
+                                    <th class="px-4 py-3 text-center">權限</th>
+                                    <th class="px-4 py-3 text-right">操作管理</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-users-tbody" class="divide-y divide-stone-100">
+                                <tr><td colspan="7" class="px-4 py-8 text-center text-stone-400">載入會員資料中...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 會員歷史紀錄檢視區 -->
+                <div id="admin-history-panel" class="hidden bg-white rounded-2xl p-5 border border-forest-200 shadow-sm space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h4 id="admin-history-title" class="text-sm font-bold text-forest-900">會員歷史紀錄</h4>
+                        <button onclick="document.getElementById('admin-history-panel').classList.add('hidden')" class="text-xs text-stone-500 hover:text-forest-900">關閉</button>
+                    </div>
+                    <div id="admin-history-list" class="text-xs text-stone-600 space-y-1.5 max-h-48 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 創作者 TONY 楊文澤老師簡介 Modal ==================== -->
+    <div id="creator-modal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 bg-forest-950/65 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this) closeCreatorModal()">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden fade-in my-8">
+            <div class="bg-forest-900 text-white p-6 flex items-center gap-4 relative">
+                <button onclick="closeCreatorModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+                <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+                     onerror="this.onerror=null;this.src='https://placehold.co/96x96/1b5c50/d9f97e?text=TONY';"
+                     alt="TONY 楊文澤老師" class="w-20 h-20 rounded-2xl object-cover border-2 border-limeglow-300 shrink-0">
+                <div>
+                    <span class="text-[10px] font-bold tracking-widest uppercase text-limeglow-300">PLATFORM CREATOR</span>
+                    <h3 class="text-xl sm:text-2xl font-bold mt-0.5">TONY 楊文澤 老師</h3>
+                    <p class="text-xs text-slate-300 mt-1">資深數位行銷科技顧問｜生成式 AI 創作者｜創業導師</p>
+                </div>
+            </div>
+            <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto text-sm text-forest-900/85 leading-relaxed">
+                <div>
+                    <h4 class="font-bold text-forest-900 border-l-4 border-forest-700 pl-2.5 mb-2">現職 Current</h4>
+                    <ul class="space-y-1 text-xs sm:text-sm">
+                        <li>▪ 龍華科大 數位行銷講師</li>
+                        <li>▪ 智策慧 品牌行銷科技顧問</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-forest-900 border-l-4 border-forest-700 pl-2.5 mb-2">經歷 Experience</h4>
+                    <ul class="space-y-1 text-xs sm:text-sm">
+                        <li>▪ 脈動心聯股份有限公司 創辦人暨執行長</li>
+                        <li>- 宏碁集團建碁 AOPEN 整合營銷處處長 / 全球品牌行銷總監 / 企業發言人</li>
+                        <li>- 台灣數位看板多媒體聯盟 (DSMA) 副會長</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-forest-900 border-l-4 border-forest-700 pl-2.5 mb-2">學歷 Education</h4>
+                    <ul class="space-y-1 text-xs sm:text-sm">
+                        <li>- 台大 EMBA 商學組</li>
+                        <li>- 美國 Arizona State University 互動多媒體設計</li>
+                        <li>▪ 北科大 工業設計</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-forest-900 border-l-4 border-forest-700 pl-2.5 mb-2">專家授課經歷</h4>
+                    <ul class="space-y-1 text-xs sm:text-sm">
+                        <li>▪ CPC 生產力中心 經營管理顧問師班 / 中小企業成長創價能量 講師</li>
+                        <li>- 台大 EMBA / 長榮 EMBA / 北科大 / 政大 / 世新 業師</li>
+                        <li>- 2021 MarTech 行銷科技行銷長認證班 講師</li>
+                        <li>- 2021/2024/2025 T大使與產業尖兵 講師</li>
+                        <li>- 2025-2026 新光人壽 AI 工具應用/AI指導員 企業內訓講師</li>
+                        <li>- 2026 英業達 流程改造與AI協作 企業內訓講師</li>
+                        <li>- 2026 聯經數位/阿聰師/六角國際 AI商業應用 企業內訓講師</li>
+                        <li>- 2026 國軍軍官管理課程 培訓講師</li>
+                        <li>- 2026 公寓大廈管理商業同業公會 AI產業應用 企業講師</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HC 詳情 Modal -->
+    <div id="hc-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-950/60 backdrop-blur-sm overflow-y-auto" onclick="if(event.target===this) closeModal()">
+        <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden fade-in my-8">
+            <div id="modal-header" class="p-6 text-white relative">
+                <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center transition-colors">
+                    <i class="ph-bold ph-x"></i>
+                </button>
+                <span id="modal-cat" class="inline-block px-2.5 py-1 rounded-lg bg-white/20 text-xs font-semibold mb-2"></span>
+                <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                <p id="modal-tag" class="font-mono text-sm text-limeglow-300 mt-1"></p>
+            </div>
+            <div class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">核心概念與白話解釋</h4>
+                    <p id="modal-desc" class="text-sm text-forest-900/80 leading-relaxed"></p>
+                </div>
+                <!-- AI 語音說明播放器與雲端存檔區 -->
+                <div class="bg-forest-50/90 rounded-2xl p-4 border border-forest-200 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-forest-900 text-limeglow-300 flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-speaker-high text-base"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-bold text-forest-900">AI 語音說明導讀（Gemini TTS）</h4>
+                                <p id="modal-audio-status" class="text-[11px] text-forest-700">點擊生成或直接播放雲端語音檔</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <button type="button" id="btn-generate-audio" onclick="generateHCAudio()" class="px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-600 text-white text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
+                                <i class="ph-bold ph-waveform"></i> <span>生成語音</span>
+                            </button>
+                            <button type="button" id="btn-save-audio-cloud" onclick="saveHCAudioToCloud()" class="hidden px-3 py-1.5 rounded-lg bg-limeglow-300 hover:bg-limeglow-400 text-forest-900 border border-limeglow-400 text-xs font-bold flex items-center gap-1 transition-colors">
+                                <i class="ph-bold ph-cloud-arrow-up"></i> <span>存至雲端</span>
+                            </button>
+                            <button type="button" id="btn-download-audio" onclick="downloadHCAudio()" class="hidden px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-forest-900 border border-stone-300 text-xs font-bold flex items-center gap-1 transition-colors">
+                                <i class="ph-bold ph-download-simple"></i> <span>下載 WAV</span>
+                            </button>
+                        </div>
+                    </div>
+                    <audio id="modal-audio-player" controls class="hidden w-full h-10"></audio>
+                </div>
+                <div class="bg-cream rounded-2xl p-4 border border-stone-200 space-y-2 group cursor-zoom-in relative" onclick="openDiagramZoom('modal-mermaid', activeModalHC ? activeModalHC.name + ' 運作流程圖解' : '流程圖解')">
+                    <div class="flex items-center justify-between">
+                        <h4 class="text-xs font-bold text-forest-900 flex items-center gap-1.5">
+                            <i class="ph-fill ph-flow-arrow text-forest-700"></i> 思考運作流程圖解
+                        </h4>
+                        <span class="px-2 py-0.5 rounded-md bg-white border border-stone-200 text-[10px] font-semibold text-forest-700 flex items-center gap-1">
+                            <i class="ph-bold ph-magnifying-glass-plus"></i> 點擊放大
+                        </span>
+                    </div>
+                    <div class="overflow-x-auto flex justify-center py-1">
+                        <div id="modal-mermaid" class="w-full flex justify-center min-w-[340px]"></div>
+                    </div>
+                </div>
+                <div class="bg-forest-50/70 rounded-2xl p-4 border border-forest-100">
+                    <h4 class="text-xs font-bold text-forest-900 mb-2 flex items-center gap-1.5">
+                        <i class="ph-fill ph-question text-forest-700"></i> 思考引導提問（遇到問題時這樣問自己）
+                    </h4>
+                    <ul id="modal-questions" class="space-y-2 text-sm text-forest-900/80 list-disc list-inside"></ul>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">實戰應用範例</h4>
+                    <p id="modal-example" class="text-sm text-forest-900/80 leading-relaxed bg-limeglow-100/70 p-3.5 rounded-xl border border-limeglow-400/50"></p>
+                </div>
+                <div class="pt-2 flex justify-end">
+                    <button onclick="useHCInLab()" class="px-4 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-sm font-semibold transition-all flex items-center gap-1.5">
+                        <i class="ph-bold ph-sparkle text-limeglow-300"></i> 帶入 AI 實驗室練習
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 圖表放大檢視 Modal（Lightbox） -->
+    <div id="diagram-zoom-modal" class="fixed inset-0 z-[60] hidden flex-col bg-forest-950/90 backdrop-blur-sm p-4 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-white rounded-2xl px-4 py-3 shadow-lg max-w-6xl w-full mx-auto mb-3">
+            <h3 id="zoom-modal-title" class="font-bold text-forest-900 text-sm sm:text-base flex items-center gap-2">
+                <i class="ph-bold ph-graph text-forest-700"></i><span>圖表放大檢視</span>
+            </h3>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="adjustZoom(-0.2)" class="px-2.5 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-900 text-xs font-bold"><i class="ph-bold ph-minus"></i></button>
+                <span id="zoom-level-text" class="text-xs font-mono font-bold text-forest-900 min-w-[46px] text-center">100%</span>
+                <button onclick="adjustZoom(0.2)" class="px-2.5 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-900 text-xs font-bold"><i class="ph-bold ph-plus"></i></button>
+                <button onclick="resetZoom()" class="px-2.5 py-1.5 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-900 text-xs font-semibold">重設</button>
+                <button onclick="closeDiagramZoom()" class="ml-1 w-8 h-8 rounded-lg bg-forest-900 hover:bg-forest-800 text-white flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+            </div>
+        </div>
+        <div class="flex-1 bg-white rounded-3xl shadow-2xl max-w-6xl w-full mx-auto overflow-auto p-6 sm:p-10 flex items-center justify-center" onclick="if(event.target===this) closeDiagramZoom()">
+            <div id="zoom-diagram-container" class="transition-transform duration-150 origin-center w-full flex justify-center"></div>
+        </div>
+    </div>
+
+    <!-- 自訂 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] hidden px-5 py-3 rounded-2xl bg-forest-900 text-white text-sm font-medium shadow-xl flex items-center gap-2">
+        <i class="ph-fill ph-check-circle text-limeglow-300 text-lg"></i>
+        <span id="toast-msg"></span>
+    </div>
+
+    <!-- 學員自帶 API Key (BYOK) 設定與申請引導 Modal -->
+    <div id="apikey-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-forest-950/65 backdrop-blur-sm" onclick="if(event.target===this) closeApiKeyModal()">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 fade-in">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-forest-900 text-limeglow-300 flex items-center justify-center">
+                        <i class="ph-bold ph-key text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-forest-900">設定個人 Gemini API Key</h3>
+                        <p class="text-[11px] text-stone-500">BYOK 機制｜金鑰僅儲存在您的瀏覽器，安全不外流</p>
+                    </div>
+                </div>
+                <button onclick="closeApiKeyModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center"><i class="ph-bold ph-x"></i></button>
+            </div>
+
+            <div class="bg-cream rounded-2xl p-4 border border-stone-200 space-y-2.5 text-xs text-forest-900/85">
+                <p class="font-bold text-forest-900 flex items-center gap-1.5">
+                    <i class="ph-fill ph-info text-forest-700 text-sm"></i> 還沒有 API Key？3 步驟免費取得：
+                </p>
+                <ol class="list-decimal list-inside space-y-1.5 leading-relaxed">
+                    <li>點擊下方按鈕前往 <strong>Google AI Studio</strong> 並登入您的 Google 帳號。</li>
+                    <li>點選頁面中的 <strong>「Get API key」→「Create API key」</strong>。</li>
+                    <li>複製產生的金鑰字串（通常以 <code class="px-1.5 py-0.5 bg-white rounded border border-stone-200 font-mono">AIza...</code> 開頭），貼回下方欄位儲存即可。</li>
+                </ol>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" class="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-forest-700 hover:bg-forest-600 text-white font-bold text-xs transition-colors shadow-sm">
+                    <i class="ph-bold ph-arrow-square-out text-sm"></i> 前往 Google AI Studio 免費申請金鑰
+                </a>
+            </div>
+
+            <div>
+                <label class="block text-xs font-bold text-forest-900 mb-1.5">貼上您的 Gemini API Key</label>
+                <div class="relative">
+                    <input type="password" id="user-apikey-input" placeholder="AIzaSy..." class="w-full pl-4 pr-11 py-3 rounded-xl border border-stone-200 bg-cream text-sm font-mono focus:outline-none focus:ring-2 focus:ring-forest-700">
+                    <button type="button" onclick="togglePassword('user-apikey-input', 'apikey-eye')" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-500 hover:text-forest-900 p-1">
+                        <i id="apikey-eye" class="ph-bold ph-eye text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="clearUserApiKey()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-red-50 text-stone-600 hover:text-red-700 text-xs font-bold transition-colors">清除金鑰</button>
+                <div class="flex gap-2">
+                    <button type="button" onclick="closeApiKeyModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-forest-900 text-xs font-bold transition-colors">取消</button>
+                    <button type="button" onclick="saveUserApiKey()" class="px-5 py-2.5 rounded-xl bg-forest-900 hover:bg-forest-800 text-limeglow-300 text-xs font-bold transition-colors">儲存並啟用 AI</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== Firebase SaaS 整合邏輯 ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            sendEmailVerification,
+            sendPasswordResetEmail,
+            signOut,
+            onAuthStateChanged,
+            GoogleAuthProvider,
+            signInWithPopup,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            setDoc,
+            getDoc,
+            updateDoc,
+            deleteDoc,
+            collection,
+            getDocs,
+            arrayUnion,
+            increment
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import {
+            getStorage,
+            ref as storageRef,
+            uploadBytes,
+            getDownloadURL
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+
+        // 專屬真實 Firebase 金鑰
+        const firebaseConfig = {
+            apiKey: "AIzaSyAN1upuVpCxO61Tez_NC4xHdmo4HADbSII",
+            authDomain: "k52-minerva-hcs.firebaseapp.com",
+            projectId: "k52-minerva-hcs",
+            storageBucket: "k52-minerva-hcs.firebasestorage.app",
+            messagingSenderId: "213433271411",
+            appId: "1:213433271411:web:d7e5a8620647c4b7b49606",
+            measurementId: "G-6EV43T333S"
+        };
+
+        const OWNER_EMAIL = "mindnodeai@gmail.com";
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+        const googleProvider = new GoogleAuthProvider();
+
+        let currentUserProfile = null;
+        let allAdminUsers = [];
+        let lastAdminReportText = "";
+
+        // 顯示 Auth 提示訊息
+        function setAuthMessage(text, type = "info") {
+            const el = document.getElementById("auth-message");
+            el.classList.remove("hidden", "bg-emerald-50", "text-emerald-800", "border-emerald-200", "bg-red-50", "text-red-700", "border-red-200", "bg-amber-50", "text-amber-900", "border-amber-200");
+            if (type === "success") el.classList.add("bg-emerald-50", "text-emerald-800", "border-emerald-200");
+            else if (type === "error") el.classList.add("bg-red-50", "text-red-700", "border-red-200");
+            else el.classList.add("bg-amber-50", "text-amber-900", "border-amber-200");
+            el.innerHTML = text;
+        }
+
+        // 同步會員資料至 Firestore (RBAC 核心)
+        async function syncUserToFirestore(user, extra = {}) {
+            const userRef = doc(db, "users", user.uid);
+            const snap = await getDoc(userRef);
+            const isOwner = (user.email || "").toLowerCase() === OWNER_EMAIL;
+            const nowStr = new Date().toISOString();
+
+            if (!snap.exists()) {
+                const profile = {
+                    uid: user.uid,
+                    email: user.email || "",
+                    realName: extra.realName || user.displayName || "未填寫",
+                    identity: extra.identity || (isOwner ? "系統創作者" : "非學員(一般訪客)"),
+                    role: isOwner ? "admin" : "user",
+                    isCreator: isOwner,
+                    loginCount: 1,
+                    createdAt: nowStr,
+                    lastLoginAt: nowStr,
+                    history: [`${new Date().toLocaleString('zh-TW')} 註冊並首次登入平台`]
+                };
+                await setDoc(userRef, profile);
+                return profile;
+            } else {
+                const data = snap.data();
+                const updates = {
+                    lastLoginAt: nowStr,
+                    loginCount: increment(1),
+                    history: arrayUnion(`${new Date().toLocaleString('zh-TW')} 登入平台`)
+                };
+                if (isOwner && (data.role !== "admin" || !data.isCreator)) {
+                    updates.role = "admin";
+                    updates.isCreator = true;
+                    updates.identity = "系統創作者";
+                }
+                await updateDoc(userRef, updates);
+                return { ...data, role: isOwner ? "admin" : data.role, isCreator: isOwner ? true : data.isCreator, loginCount: (data.loginCount || 0) + 1 };
+            }
+        }
+
+        // 監聽登入狀態 (Auth Gate)
+        onAuthStateChanged(auth, async (user) => {
+            const authGate = document.getElementById("auth-gate");
+            const appShell = document.getElementById("app-shell");
+            const adminBtn = document.getElementById("admin-nav-btn");
+
+            if (user && (user.emailVerified || user.providerData.some(p => p.providerId === "google.com"))) {
+                try {
+                    currentUserProfile = await syncUserToFirestore(user);
+                } catch (e) {
+                    console.error("Firestore sync error:", e);
+                    currentUserProfile = {
+                        email: user.email,
+                        realName: user.displayName || user.email,
+                        role: (user.email || "").toLowerCase() === OWNER_EMAIL ? "admin" : "user"
+                    };
+                }
+                document.getElementById("header-user-name").textContent = `${currentUserProfile.realName || "會員"} 登出`;
+                if (currentUserProfile.role === "admin") {
+                    adminBtn.classList.remove("hidden");
+                } else {
+                    adminBtn.classList.add("hidden");
+                }
+                authGate.classList.add("hidden");
+                appShell.classList.remove("hidden");
+                if (window.initMinervaApp) window.initMinervaApp();
+                // 登入後自動從個人雲端 Firestore 載入專屬 Skill 庫
+                window.loadUserSkillsFromCloud(user.uid);
+            } else {
+                currentUserProfile = null;
+                adminBtn.classList.add("hidden");
+                appShell.classList.add("hidden");
+                authGate.classList.remove("hidden");
+            }
+        });
+
+        // ==========================================
+        // 個人雲端 Firestore Skill 庫同步功能
+        // ==========================================
+        window.loadUserSkillsFromCloud = async (uid) => {
+            const targetUid = uid || (auth.currentUser && auth.currentUser.uid);
+            if (!targetUid) return;
+            try {
+                const snap = await getDocs(collection(db, "users", targetUid, "skills"));
+                const cloudSkills = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                cloudSkills.sort((a, b) => (b.createdTimestamp || 0) - (a.createdTimestamp || 0));
+                if (window.setCloudSkills) window.setCloudSkills(cloudSkills);
+            } catch (err) {
+                console.error("雲端 Skill 載入失敗:", err);
+                window.showToast("雲端 Skill 同步失敗，請確認 Firestore 權限設定。");
+            }
+        };
+
+        window.saveSkillToCloud = async (skillObj) => {
+            const user = auth.currentUser;
+            if (!user) {
+                window.showToast("請先登入後再儲存至雲端 Skill 庫！");
+                return false;
+            }
+            try {
+                await setDoc(doc(db, "users", user.uid, "skills", skillObj.id), skillObj);
+                return true;
+            } catch (err) {
+                console.error("雲端 Skill 儲存失敗:", err);
+                window.showToast("雲端儲存失敗：" + err.message);
+                return false;
+            }
+        };
+
+        window.deleteSkillFromCloud = async (skillId) => {
+            const user = auth.currentUser;
+            if (!user) return false;
+            try {
+                await deleteDoc(doc(db, "users", user.uid, "skills", skillId));
+                return true;
+            } catch (err) {
+                console.error("雲端 Skill 刪除失敗:", err);
+                window.showToast("雲端刪除失敗：" + err.message);
+                return false;
+            }
+        };
+
+        // ==========================================
+        // Firebase Storage: HC 語音說明雲端存取
+        // ==========================================
+        window.getHCAudioFromCloud = async (hcId) => {
+            try {
+                const docSnap = await getDoc(doc(db, "hc_audio", hcId));
+                if (docSnap.exists() && docSnap.data().audioUrl) {
+                    return docSnap.data().audioUrl;
+                }
+                // 備援直接檢查 Storage 路徑
+                const fileRef = storageRef(storage, `hc-audio/${hcId}.wav`);
+                return await getDownloadURL(fileRef);
+            } catch (err) {
+                return null;
+            }
+        };
+
+        window.uploadHCAudioToCloud = async (hcId, hcName, wavBlob) => {
+            const user = auth.currentUser;
+            if (!user) {
+                window.showToast("請先登入後再儲存至雲端 Storage！");
+                return null;
+            }
+            const fileRef = storageRef(storage, `hc-audio/${hcId}.wav`);
+            await uploadBytes(fileRef, wavBlob, { contentType: 'audio/wav' });
+            const downloadUrl = await getDownloadURL(fileRef);
+            // 寫入 Firestore 索引（若 Firestore 尚未發佈 hc_audio 規則，仍回傳已上傳的 Storage URL）
+            try {
+                await setDoc(doc(db, "hc_audio", hcId), {
+                    hcId,
+                    hcName,
+                    audioUrl: downloadUrl,
+                    updatedAt: new Date().toISOString(),
+                    updatedBy: user.email || user.uid
+                }, { merge: true });
+            } catch (firestoreErr) {
+                console.warn("Firestore hc_audio metadata write skipped:", firestoreErr);
+            }
+            return downloadUrl;
+        };
+
+        // 登入 Email (嚴格驗證 Double Opt-in)
+        window.handleEmailLogin = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("login-email").value.trim();
+            const password = document.getElementById("login-password").value;
+            const btn = document.getElementById("login-submit-btn");
+            btn.disabled = true;
+
+            try {
+                const cred = await signInWithEmailAndPassword(auth, email, password);
+                if (!cred.user.emailVerified) {
+                    await signOut(auth);
+                    setAuthMessage(`⚠️ <strong>您的信箱尚未完成驗證！</strong>請先至 ${email} 點擊驗證連結（若沒看到請檢查垃圾郵件匣）後再登入。`, "error");
+                }
+            } catch (err) {
+                setAuthMessage(`登入失敗：帳號或密碼錯誤（${err.code}）`, "error");
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        // Google 登入
+        window.handleGoogleLogin = async () => {
+            try {
+                await signInWithPopup(auth, googleProvider);
+            } catch (err) {
+                setAuthMessage(`Google 登入失敗：${err.message}`, "error");
+            }
+        };
+
+        // 忘記密碼
+        window.handlePasswordReset = async () => {
+            const email = document.getElementById("reset-email").value.trim();
+            if (!email) { window.showToast("請輸入註冊信箱"); return; }
+            try {
+                await sendPasswordResetEmail(auth, email);
+                closeResetModal();
+                setAuthMessage(`✅ 重設密碼信已寄送至 ${email}。<br/>溫馨提醒：註冊確認信有時會跑到「垃圾郵件匣」，請記得前往確認唷！`, "success");
+            } catch (err) {
+                window.showToast(`發送失敗：${err.message}`);
+            }
+        };
+
+        // 登出
+        window.handleLogout = async () => {
+            await signOut(auth);
+            window.showToast("已安全登出");
+        };
+
+        // ==========================================
+        // 管理者後台 (Admin Dashboard)
+        // ==========================================
+        window.openAdminDashboard = () => {
+            if (!currentUserProfile || currentUserProfile.role !== "admin") return;
+            const modal = document.getElementById("admin-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            loadAdminUsers();
+        };
+        window.closeAdminDashboard = () => {
+            const modal = document.getElementById("admin-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        };
+
+        window.loadAdminUsers = async () => {
+            const tbody = document.getElementById("admin-users-tbody");
+            tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-stone-400">正在從 Firestore 讀取會員資料...</td></tr>`;
+            try {
+                const snap = await getDocs(collection(db, "users"));
+                allAdminUsers = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+                allAdminUsers.sort((a, b) => (b.createdAt || "").localeCompare(a.createdAt || ""));
+                document.getElementById("admin-total-count").textContent = allAdminUsers.length;
+                renderAdminUsersTable();
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-red-500">讀取失敗：${err.message}</td></tr>`;
+            }
+        };
+
+        function renderAdminUsersTable() {
+            const tbody = document.getElementById("admin-users-tbody");
+            if (allAdminUsers.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-stone-400">尚無註冊會員資料</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = allAdminUsers.map(u => {
+                const isProtected = (u.email || "").toLowerCase() === OWNER_EMAIL || u.isCreator;
+                const dateStr = u.createdAt ? new Date(u.createdAt).toLocaleString("zh-TW") : "-";
+                const roleBadge = u.role === "admin"
+                    ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold">Admin</span>`
+                    : `<span class="px-2 py-0.5 rounded-full bg-stone-100 text-stone-600 font-semibold">User</span>`;
+                return `
+                    <tr class="hover:bg-forest-50/40 transition-colors">
+                        <td class="px-4 py-3 font-bold text-forest-900">${u.realName || "未填寫"} ${isProtected ? '<span class="text-[10px] text-amber-700 font-bold">(創作者)</span>' : ''}</td>
+                        <td class="px-4 py-3 text-stone-600">${u.identity || "非學員(一般訪客)"}</td>
+                        <td class="px-4 py-3 font-mono text-[11px] text-forest-800">${u.email || "-"}</td>
+                        <td class="px-4 py-3 text-stone-500 whitespace-nowrap">${dateStr}</td>
+                        <td class="px-4 py-3 text-center font-mono font-bold text-forest-700">${u.loginCount || 0}</td>
+                        <td class="px-4 py-3 text-center">${roleBadge}</td>
+                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+                            <button onclick="viewUserHistory('${u.uid}')" class="px-2.5 py-1 rounded-lg bg-forest-50 hover:bg-forest-100 text-forest-800 font-semibold">紀錄</button>
+                            ${isProtected ? `<span class="px-2 py-1 text-[11px] text-stone-400">最高權限鎖定</span>` : `
+                                <button onclick="toggleUserRole('${u.uid}', '${u.role}')" class="px-2.5 py-1 rounded-lg ${u.role === 'admin' ? 'bg-stone-200 text-stone-800' : 'bg-amber-100 text-amber-900'} font-semibold">
+                                    ${u.role === 'admin' ? '降為 User' : '升為 Admin'}
+                                </button>
+                                <button onclick="deleteAdminUser('${u.uid}', '${u.email}')" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-semibold">刪除</button>
+                            `}
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        window.toggleUserRole = async (uid, currentRole) => {
+            const target = allAdminUsers.find(u => u.uid === uid);
+            if (!target || (target.email || "").toLowerCase() === OWNER_EMAIL) return;
+            const newRole = currentRole === "admin" ? "user" : "admin";
+            await updateDoc(doc(db, "users", uid), { role: newRole });
+            window.showToast(`已將 ${target.email} 權限更新為 ${newRole}`);
+            loadAdminUsers();
+        };
+
+        window.deleteAdminUser = async (uid, email) => {
+            if ((email || "").toLowerCase() === OWNER_EMAIL) {
+                window.showToast("系統創作者帳號不可刪除！");
+                return;
+            }
+            await deleteDoc(doc(db, "users", uid));
+            window.showToast(`已刪除會員資料：${email}`);
+            loadAdminUsers();
+        };
+
+        window.viewUserHistory = (uid) => {
+            const u = allAdminUsers.find(x => x.uid === uid);
+            if (!u) return;
+            const panel = document.getElementById("admin-history-panel");
+            document.getElementById("admin-history-title").textContent = `${u.realName}（${u.email}）的歷史操作紀錄`;
+            const list = u.history || [];
+            document.getElementById("admin-history-list").innerHTML = list.length
+                ? list.slice().reverse().map(item => `<div class="px-3 py-1.5 rounded-lg bg-cream border border-stone-100">${item}</div>`).join("")
+                : `<p class="text-stone-400">尚無歷史紀錄</p>`;
+            panel.classList.remove("hidden");
+        };
+
+        // 匯出 CSV (強制加上 \ufeff BOM 標記避免 Excel 亂碼)
+        window.exportMembersCSV = () => {
+            if (allAdminUsers.length === 0) { window.showToast("目前沒有會員資料可匯出"); return; }
+            const headers = ["真實姓名", "身分", "信箱", "註冊時間", "權限", "登入次數"];
+            const rows = allAdminUsers.map(u => [
+                `"${(u.realName || '').replace(/"/g, '""')}"`,
+                `"${(u.identity || '').replace(/"/g, '""')}"`,
+                `"${(u.email || '').replace(/"/g, '""')}"`,
+                `"${u.createdAt ? new Date(u.createdAt).toLocaleString('zh-TW') : ''}"`,
+                `"${u.role || 'user'}"`,
+                u.loginCount || 0
+            ].join(","));
+            const csvContent = "\ufeff" + headers.join(",") + "\n" + rows.join("\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `Minerva_HCs_會員名單_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            window.showToast("已匯出 Excel 專用 CSV 會員名單！");
+        };
+
+        // AI 營運分析報告 (設定起訖時間 -> 輸出 Word)
+        window.generateAdminAIReport = () => {
+            const start = document.getElementById("report-start-date").value;
+            const end = document.getElementById("report-end-date").value;
+            const filtered = allAdminUsers.filter(u => {
+                if (!u.createdAt) return true;
+                const d = u.createdAt.slice(0, 10);
+                if (start && d < start) return false;
+                if (end && d > end) return false;
+                return true;
+            });
+            const total = filtered.length;
+            const students = filtered.filter(u => (u.identity || "").includes("學員") || u.isCreator).length;
+            const guests = total - students;
+            const totalLogins = filtered.reduce((acc, u) => acc + (u.loginCount || 0), 0);
+            const avgLogins = total ? (totalLogins / total).toFixed(1) : 0;
+
+            lastAdminReportText = `【Minerva HCs 互動思考學院｜會員 AI 營運分析報告】
+分析區間：${start || '最早紀錄'} 至 ${end || '今日'}
+產出時間：${new Date().toLocaleString('zh-TW')}
+
+一、核心指標摘要
+• 區間內總註冊會員數：${total} 人
+• TONY 老師學員 / 創作者：${students} 人（佔比 ${total ? Math.round(students/total*100) : 0}%）
+• 非學員（一般訪客）：${guests} 人（佔比 ${total ? Math.round(guests/total*100) : 0}%）
+• 累計總登入次數：${totalLogins} 次（人均登入 ${avgLogins} 次）
+
+二、AI 營運洞察與教學建議
+1. 學員轉換潛力：目前一般訪客佔 ${total ? Math.round(guests/total*100) : 0}%，建議可針對高登入次數但尚未成為學員的訪客提供「HCs 實戰工作坊」限時體驗優惠。
+2. 學習黏著度：平均每位會員登入 ${avgLogins} 次，建議在課程中指派「AI 拆解實驗室」課後任務，引導學員將解法存成 Skill 並匯出 Word 作業繳交。
+3. 權限與資安治理：所有帳號皆已實施 Double Opt-in 信箱驗證機制，確保會員名單品質與真實性。`;
+
+            const out = document.getElementById("admin-report-output");
+            out.textContent = lastAdminReportText;
+            out.classList.remove("hidden");
+            document.getElementById("admin-report-word-btn").classList.remove("hidden");
+            window.showToast("已產出 AI 分析報告！");
+        };
+
+        window.exportAdminReportToWord = () => {
+            if (!lastAdminReportText) return;
+            const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>會員 AI 分析報告</title></head>
+            <body style="font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;line-height:1.8;padding:32px;color:#102421;">
+            <h1 style="color:#1b5c50;border-bottom:2px solid #1b5c50;padding-bottom:8px;">Minerva HCs 思考學院｜會員 AI 營運分析報告</h1>
+            <pre style="white-space:pre-wrap;font-family:'Noto Sans TC',sans-serif;font-size:14px;">${lastAdminReportText}</pre>
+            <p style="margin-top:32px;font-size:12px;color:#64748b;">© 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.</p>
+            </body></html>`;
+            const blob = new Blob(['\ufeff' + html], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Minerva_HCs_會員AI分析報告_${new Date().toISOString().slice(0,10)}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            window.showToast("已下載 AI 分析報告 Word 檔！");
+        };
+    </script>
+
+    <!-- ==================== 原有應用程式完整邏輯（未變更） ==================== -->
+    <script>
+        function switchAuthMode(mode) {
+            const loginForm = document.getElementById("login-form");
+            const regForm = document.getElementById("register-form");
+            const tabLogin = document.getElementById("auth-tab-login");
+            const tabReg = document.getElementById("auth-tab-register");
+            document.getElementById("auth-message").classList.add("hidden");
+            if (mode === "login") {
+                loginForm.classList.remove("hidden");
+                regForm.classList.add("hidden");
+                tabLogin.className = "flex-1 py-2 rounded-xl text-sm font-bold transition-all bg-forest-900 text-white shadow-sm";
+                tabReg.className = "flex-1 py-2 rounded-xl text-sm font-bold transition-all text-forest-900/70 hover:text-forest-900";
+            } else {
+                loginForm.classList.add("hidden");
+                regForm.classList.remove("hidden");
+                tabReg.className = "flex-1 py-2 rounded-xl text-sm font-bold transition-all bg-forest-900 text-white shadow-sm";
+                tabLogin.className = "flex-1 py-2 rounded-xl text-sm font-bold transition-all text-forest-900/70 hover:text-forest-900";
+            }
+        }
+        function togglePassword(inputId, eyeId) {
+            const input = document.getElementById(inputId);
+            const eye = document.getElementById(eyeId);
+            if (input.type === "password") {
+                input.type = "text";
+                eye.className = "ph-bold ph-eye-slash text-lg";
+            } else {
+                input.type = "password";
+                eye.className = "ph-bold ph-eye text-lg";
+            }
+        }
+        function openResetModal() {
+            document.getElementById("reset-modal").classList.remove("hidden");
+            document.getElementById("reset-modal").classList.add("flex");
+        }
+        function closeResetModal() {
+            document.getElementById("reset-modal").classList.add("hidden");
+            document.getElementById("reset-modal").classList.remove("flex");
+        }
+        function openCreatorModal() {
+            document.getElementById("creator-modal").classList.remove("hidden");
+            document.getElementById("creator-modal").classList.add("flex");
+        }
+        function closeCreatorModal() {
+            document.getElementById("creator-modal").classList.add("hidden");
+            document.getElementById("creator-modal").classList.remove("flex");
+        }
+
+        const CATEGORIES = {
+            critical: { label: '批判性思考', badge: 'bg-forest-50 text-forest-800 border-forest-200', headerBg: 'bg-gradient-to-r from-forest-900 to-forest-700' },
+            creative: { label: '創意思考', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200', headerBg: 'bg-gradient-to-r from-emerald-800 to-forest-600' },
+            communication: { label: '有效溝通', badge: 'bg-limeglow-100 text-forest-900 border-limeglow-400/60', headerBg: 'bg-gradient-to-r from-forest-800 to-emerald-700' },
+            interaction: { label: '有效互動', badge: 'bg-stone-100 text-forest-900 border-stone-300', headerBg: 'bg-gradient-to-r from-forest-950 to-forest-800' }
+        };
+
+        const HCS_DATA = [
+            { id: 'evidencebased', tag: '#evidencebased', name: '實證導向', cat: 'critical', short: '區分客觀事實、合理推論與主觀臆測，用證據說話。', desc: '不被情緒性語言或「我覺得」牽著走，任何主張都應回到可檢驗的數據、案例或觀察結果。', questions: ['這個結論背後的客觀證據是什麼？', '我們是在陳述事實，還是在做未經證實的推論？', '如果有反面證據，會是什麼樣子？'], example: '會議上有人說「年輕員工都不喜歡這個制度」。改問：「我們有做過匿名問卷統計嗎？實際比例是多少？」' },
+            { id: 'fallacies', tag: '#fallacies', name: '邏輯謬誤辨識', cat: 'critical', short: '檢查論述中是否藏著偷換概念、滑坡或因果倒置。', desc: '將「同時發生」誤認為「互為因果」，或用極端案例推論全體，都是常見的思考陷阱。', questions: ['這兩件事是真的有因果關係，還是只是巧合？', '對方是否把複雜選項簡化成非黑即白的假兩難？'], example: '「導入新系統後業績下滑，所以新系統沒用！」——這可能忽略了同時期市場大環境衰退的干擾變數。' },
+            { id: 'plausibility', tag: '#plausibility', name: '合理性評估', cat: 'critical', short: '快速用常識與基礎邏輯過濾不切實際的預測或提案。', desc: '在進行昂貴的查證前，先評估某個說法在物理、經濟、人性或時間尺度上是否說得通。', questions: ['這個目標在現有時間與資源下合理嗎？', '這個數字跟過往基準或同業水準相比，是否異常偏離？'], example: '若某行銷方案聲稱「零預算兩週內自然觸及 100 萬人」，應立刻評估其合理性與前提假設。' },
+            { id: 'gaps', tag: '#gaps', name: '識別資訊缺口', cat: 'critical', short: '做決策前刻意盤點「我們還不知道什麼？」。', desc: '主動找出空白處，能大幅降低只看眼前可得資訊而造成的決策盲點。', questions: ['要做這個決定，目前還缺了哪塊關鍵拼圖？', '我們有沒有漏掉哪一群受影響者的聲音？'], example: '推出新產品前除了看現有客戶回饋，更該問：「那些決定不買的潛在客戶，為什麼離開？」' },
+            { id: 'biasidentification', tag: '#biasidentification', name: '認知偏誤識別', cat: 'critical', short: '覺察確認偏誤、錨定效應或倖存者偏差。', desc: '大腦為了省力會使用捷徑，導致我們傾向只相信符合自己原本立場的資訊。', questions: ['我是不是因為已經投入太多成本，所以捨不得停損？', '我們是否只看見成功案例，卻忽略了失敗樣本？'], example: '面試時先寫下客觀評分標準，避免因為應徵者「跟自己很像」而給出過高評價。' },
+            { id: 'sourcequality', tag: '#sourcequality', name: '來源品質評估', cat: 'critical', short: '查核資訊背後的利益立場、樣本與時效性。', desc: '並非所有資訊權重都相同，需考量發表者動機、資料年份與是否為第一手來源。', questions: ['這個資訊是誰發布的？有什麼商業動機？', '這是原始資料，還是經過多次轉述的二手摘要？'], example: '閱讀 AI 生成的產業報告時，務必回頭確認原始數據來源與統計年份。' },
+            { id: 'rightproblem', tag: '#rightproblem', name: '定義正確的問題', cat: 'creative', short: '動手找答案前，先確認要解決的是症狀還是根因。', desc: '最昂貴的錯誤是用最有效率的方法解決了錯誤的問題。退一步重寫問題，才能打開新解法。', questions: ['我們現在急著解決的，是不是只是表面症狀？', '連續問五次「為什麼」，最底層的問題是什麼？'], example: '員工抱怨「會議太多」，真正的問題可能不是時間不夠，而是「缺乏明確的決策授權機制」。' },
+            { id: 'constraints', tag: '#constraints', name: '界定限制條件', cat: 'creative', short: '釐清預算、時間、法規的硬邊界，甚至善用限制。', desc: '區分「絕對不能動的硬限制」與「自己想像出來的假限制」，在邊界內設計最優解。', questions: ['哪些是無法改變的硬限制（如法規、截止日）？', '哪些限制其實是「以前都這樣做」的慣性？'], example: '活動預算砍半，反而迫使團隊改採小型沙龍搭配高互動線上直播，成效更好。' },
+            { id: 'breakitdown', tag: '#breakitdown', name: '問題拆解', cat: 'creative', short: '將龐雜難題拆解為獨立、可驗證的小模組。', desc: '透過不重複、不遺漏（MECE）原則將大問題切小，就能逐一擊破。', questions: ['這個大問題可以拆成哪 3 到 4 個互不重疊的子問題？', '哪個子問題槓桿最大、最值得優先處理？'], example: '將「提升網站營收」拆解為「流量 × 轉換率 × 客單價 × 回購率」。' },
+            { id: 'analogies', tag: '#analogies', name: '類比思考', cat: 'creative', short: '借用其他產業或領域的成熟解法來突破盲點。', desc: '你的產業遇到的難題，往往在另一個領域早已有非常優雅的解決方案。', questions: ['還有哪個完全不同的行業面臨類似挑戰？', '如果把這件事當作「急診室」來經營，會怎麼做？'], example: '借用「醫院檢傷分類」邏輯，重新設計企業 IT 客服的派單優先順序。' },
+            { id: 'heuristics', tag: '#heuristics', name: '啟發式方法', cat: 'creative', short: '資訊不足時，運用經驗法則與快速原型低成本驗證。', desc: '不必等到 100% 確定才行動，設計最小可行性測試（MVP）快速取得真實回饋。', questions: ['有沒有 48 小時內就能低成本驗證的小實驗？', '哪 20% 的關鍵動作能帶來 80% 的價值？'], example: '開發整套平台前，先用一頁簡報與表單測試學員真實報名意願。' },
+            { id: 'levelsofanalysis', tag: '#levelsofanalysis', name: '分析層次切換', cat: 'creative', short: '在微觀（個人行為）與宏觀（組織結構）間自由切換。', desc: '微觀幫你看清執行細節，宏觀幫你看懂系統全貌與制度誘因。', questions: ['從單一使用者瞬間看，發生了什麼？', '拉高到整個部門的考核制度看，又是什麼？'], example: '業務推不動新產品：微觀是話術不熟，宏觀是新產品抽成低於舊產品。' },
+            { id: 'audience', tag: '#audience', name: '受眾分析', cat: 'communication', short: '開口前先分析對方的痛點、背景與最在乎的利益。', desc: '溝通成敗不由你「講了多少」決定，而由對方「接收並理解了多少」決定。', questions: ['對方最在乎省錢、降風險，還是創新亮點？', '哪些專業術語需要翻譯成白話？'], example: '向技術主管強調穩定與資安，向總經理強調投資報酬率與市場時機。' },
+            { id: 'thesis', tag: '#thesis', name: '核心論點提煉', cat: 'communication', short: '開門見山講出主張，讓對方 30 秒抓到重點。', desc: '結論先行（金字塔原理），避免長篇鋪陳後才說出真正的請求。', questions: ['如果對方只能記住一句話，我希望是什麼？', '我希望對方聽完做出什麼具體決定？'], example: '「建議下季試行方案 B，預期節省 20% 人力成本，原因有三點⋯」' },
+            { id: 'connotation', tag: '#connotation', name: '詞彙隱含意義', cat: 'communication', short: '注意用字的語氣與情緒聯想，避免引發防衛。', desc: '相同的事實換個詞彙，會帶來完全不同的心理感受與合作意願。', questions: ['這些字眼會不會聽起來像在指責對方？', '有沒有更中性、具建設性的說法？'], example: '將「這個流程問題很大」改為「這個流程有明顯的優化空間」。' },
+            { id: 'composition', tag: '#composition', name: '結構與編排', cat: 'communication', short: '透過清晰層次、留白與對比降低閱讀負荷。', desc: '好內容若擠成一團文字，大腦會直接放棄閱讀。善用標題與條列。', questions: ['只掃視標題與粗體字，能否看懂全文架構？', '是否能用表格或分段讓重點更立體？'], example: '把長信重組為「1. 結論摘要 / 2. 風險紅燈 / 3. 需要協助的決策」。' },
+            { id: 'visuals', tag: '#visuals', name: '視覺化溝通', cat: 'communication', short: '用圖表、流程圖或對照表取代冗長文字。', desc: '人腦處理視覺關係的速度遠快於純文字，複雜結構優先畫出來。', questions: ['這段解釋改成流程圖會不會更好懂？', '圖表是否凸顯了最關鍵的趨勢？'], example: '用一張「成本、時間、風險」比較矩陣取代三段文字說明。' },
+            { id: 'context', tag: '#context', name: '脈絡交代', cat: 'communication', short: '適時補充背景資訊與前提假設，減少誤解。', desc: '避免「知識的詛咒」——你覺得理所當然的背景，對方可能完全不知道。', questions: ['對方需不需要知道我們為什麼現在討論這件事？', '有哪些前提假設還沒說出口？'], example: '交辦任務時補充「這份數據是給董事會看趨勢用，不用精確到小數兩位」。' },
+            { id: 'multipleagents', tag: '#multipleagents', name: '多方利害關係人', cat: 'interaction', short: '盤點所有受影響的角色，理解各自的動機與顧慮。', desc: '問題很少只有「事」，更多是「一群立場不同的人」。看懂激勵機制才能找共識。', questions: ['這項改變會讓誰得利？誰會感到受威脅？', '每個角色背後真正想守護的是什麼？'], example: '推動 AI 轉型時，分別安撫主管的資安疑慮、員工的被取代焦慮與 IT 負擔。' },
+            { id: 'powerdynamics', tag: '#powerdynamics', name: '權力動態分析', cat: 'interaction', short: '看懂正式與非正式的影響力分布與決策者。', desc: '真正的決策往往受非正式意見領袖或隱性規則影響。', questions: ['誰有最終否決權？誰是非正式意見領袖？', '開會前應先跟誰對齊共識？'], example: '新專案推行前先邀請資深骨幹參與設計，將潛在阻力轉化為推動者。' },
+            { id: 'negotiate', tag: '#negotiate', name: '談判與協商', cat: 'interaction', short: '區分「立場」與「背後利益」，尋找雙贏條件。', desc: '僵持往往因為只爭吵表面立場，卻沒問出「為什麼你這麼堅持」。', questions: ['對方表面要求背後，真正想解決的痛點是什麼？', '我們有哪些對方看重的籌碼可以交換？'], example: '對方堅持不加預算，改為「預算不變，分階段縮小第一期驗收範圍」。' },
+            { id: 'emotionaliq', tag: '#emotionaliq', name: '情緒覺察與管理', cat: 'interaction', short: '辨識情緒訊號，先處理情緒再處理事情。', desc: '當對方處於焦慮或防衛狀態時，再完美的邏輯分析都聽不進去。', questions: ['對方抗拒的是提案本身，還是覺得不被尊重？', '我此刻是否受到自己急躁情緒的影響？'], example: '先同理對方：「我聽得出來這讓你承受很大壓力，我們先看看怎麼減輕負擔。」' },
+            { id: 'selfawareness', tag: '#selfawareness', name: '自我覺察', cat: 'interaction', short: '反思自己的盲點、習慣性反應與溝通風格。', desc: '適時跳出來觀察自己的慣性反應，才能做出更有彈性的協作選擇。', questions: ['我在什麼情況下最容易急躁或過度控制？', '我的風格會不會壓抑安靜夥伴的發言？'], example: '主管意識到自己一急就給答案，刻意改成先問「你覺得有哪些選項？」。' },
+            { id: 'responsibility', tag: '#responsibility', name: '責任歸屬與承擔', cat: 'interaction', short: '明確界定權責，不推諉也不過度包攬，建立信任。', desc: '模糊的責任是團隊摩擦與延期的元兇，清楚的承諾能加速協作。', questions: ['這項任務的最終負責人（Owner）是誰？', '進度落後時能否提前發出預警？'], example: '每次會議結束前確認「Who does What by When」。' }
+        ];
+
+        let currentFilter = 'all';
+        let activeModalHC = null;
+        let currentAnalysis = null;
+        let savedSkills = [];
+        let currentZoomScale = 1.0;
+
+        // BYOK: 學員自帶 API Key 管理
+        function getUserApiKey() {
+            return (localStorage.getItem('minerva_user_gemini_api_key') || '').trim();
+        }
+        function updateApiKeyUI() {
+            const hasKey = !!getUserApiKey();
+            const headerText = document.getElementById('header-apikey-text');
+            const headerBtn = document.getElementById('header-apikey-btn');
+            const labStatus = document.getElementById('lab-apikey-status');
+            if (headerText && headerBtn) {
+                headerText.textContent = hasKey ? 'API Key 已就緒' : '設定 API Key';
+                headerBtn.className = hasKey
+                    ? 'px-3 py-2 rounded-full text-xs sm:text-sm font-semibold bg-limeglow-100 hover:bg-limeglow-300 text-forest-900 border border-limeglow-400 transition-all flex items-center gap-1.5 whitespace-nowrap'
+                    : 'px-3 py-2 rounded-full text-xs sm:text-sm font-semibold bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 transition-all flex items-center gap-1.5 whitespace-nowrap';
+            }
+            if (labStatus) {
+                labStatus.textContent = hasKey ? '✅ 已啟用個人 Gemini API Key' : '尚未設定個人 Gemini API Key';
+            }
+        }
+        function openApiKeyModal() {
+            document.getElementById('user-apikey-input').value = getUserApiKey();
+            const modal = document.getElementById('apikey-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        function closeApiKeyModal() {
+            const modal = document.getElementById('apikey-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        function saveUserApiKey() {
+            const key = document.getElementById('user-apikey-input').value.trim();
+            if (!key) {
+                showToast('請貼上您的 Gemini API Key，或點擊「清除金鑰」。');
+                return;
+            }
+            localStorage.setItem('minerva_user_gemini_api_key', key);
+            updateApiKeyUI();
+            closeApiKeyModal();
+            showToast('已儲存您的個人 Gemini API Key！');
+        }
+        function clearUserApiKey() {
+            localStorage.removeItem('minerva_user_gemini_api_key');
+            document.getElementById('user-apikey-input').value = '';
+            updateApiKeyUI();
+            closeApiKeyModal();
+            showToast('已清除本機 API Key。');
+        }
+
+        window.setCloudSkills = function(skills) {
+            savedSkills = skills || [];
+            updateSkillBadge();
+            renderSkills();
+        };
+
+        window.initMinervaApp = function() {
+            renderHCs();
+            updateSkillBadge();
+            renderSkills();
+            renderGlobalMermaid();
+            updateApiKeyUI();
+        };
+
+        async function renderMermaidTo(elementId, code) {
+            const container = document.getElementById(elementId);
+            if (!container || typeof mermaid === 'undefined') return;
+            try {
+                const uniqueId = 'mmd_' + Math.random().toString(36).substring(2, 9);
+                const { svg } = await mermaid.render(uniqueId, code);
+                container.innerHTML = svg;
+            } catch (err) {
+                container.innerHTML = `<div class="text-xs text-stone-500 p-3 text-center">圖表解析中，請參考文字拆解步驟。</div>`;
+            }
+        }
+
+        function renderGlobalMermaid() {
+            const code = `flowchart TB
+    A(["🎯 模糊複雜的真實難題"]) --> S1
+    subgraph S1 ["第一階段：界定與拆解"]
+        direction LR
+        B["創意思考<br/>#rightproblem 定義根因<br/>#constraints 劃清邊界"] --> C["批判性思考<br/>#evidencebased 檢驗實證<br/>#gaps 盤點資訊缺口"]
+    end
+    S1 --> S2
+    subgraph S2 ["第二階段：對齊與溝通"]
+        direction LR
+        D["有效互動<br/>#multipleagents 多方立場<br/>#negotiate 協商雙贏"] --> E["有效溝通<br/>#audience 受眾分析<br/>#thesis 提煉核心論點"]
+    end
+    S2 --> F["📋 結構化行動方案"]
+    F --> G(["⚡ 沉澱為個人專屬 Skill<br/>（含授權聲明與「開始」口令）"])
+    G -.->|"下次遇到類似難題直接調用"| A
+
+    style A fill:#102421,stroke:#102421,color:#d9f97e,stroke-width:2px
+    style F fill:#eef5f0,stroke:#1b5c50,color:#102421,stroke-width:2px
+    style G fill:#d9f97e,stroke:#102421,color:#102421,stroke-width:2px
+    style B fill:#ffffff,stroke:#1b5c50,color:#102421,stroke-width:2px
+    style C fill:#ffffff,stroke:#1b5c50,color:#102421,stroke-width:2px
+    style D fill:#ffffff,stroke:#102421,color:#102421,stroke-width:2px
+    style E fill:#ffffff,stroke:#102421,color:#102421,stroke-width:2px
+    style S1 fill:#f6f7f2,stroke:#cbd5e1,stroke-width:1.5px,stroke-dasharray: 5 5
+    style S2 fill:#f6f7f2,stroke:#cbd5e1,stroke-width:1.5px,stroke-dasharray: 5 5`;
+            renderMermaidTo('global-mermaid-diagram', code);
+        }
+
+        function getHCMermaidCode(hc) {
+            const custom = {
+                rightproblem: `flowchart TD\nA[表面症狀] -->|追問為什麼| B(直接原因)\nB -->|再追問為什麼| C(制度/流程原因)\nC --> D[#rightproblem<br/>重新定義核心問題]`,
+                constraints: `flowchart LR\nA[盤點所有限制] --> B{可否改變?}\nB -->|否| C[硬限制]\nB -->|是| D[假限制]\nC & D --> E[設計最優解]`,
+                breakitdown: `flowchart TD\nA[龐雜大問題] --> B[模組 1]\nA --> C[模組 2]\nA --> D[模組 3]\nB & C & D --> E[優先擊破高槓桿點]`,
+                multipleagents: `flowchart TD\nA[提案] --> B[支持者: 效率]\nA --> C[反對者: 風險]\nA --> D[決策者: 回報]\nB & C & D --> E[分眾雙贏策略]`,
+                evidencebased: `flowchart LR\nA[收到主張] --> B{有客觀數據?}\nB -->|否| C[列為假設]\nB -->|是| D[檢驗來源品質]\nD --> E[成為可信證據]`
+            };
+            return custom[hc.id] || `flowchart LR\nA[遇到情境] --> B[${hc.tag}<br/>${hc.name}]\nB --> C[提出關鍵提問]\nC --> D[產出周延判斷]`;
+        }
+
+        function switchTab(tabId) {
+            ['library', 'map', 'lab', 'skills'].forEach(id => {
+                document.getElementById(`view-${id}`).classList.add('hidden');
+                const btn = document.getElementById(`nav-${id}`);
+                btn.className = 'nav-btn px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap text-forest-900/70 hover:bg-forest-50';
+            });
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            document.getElementById(`nav-${tabId}`).className = 'nav-btn px-3 sm:px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 whitespace-nowrap bg-forest-900 text-white';
+            if (tabId === 'map') setTimeout(renderGlobalMermaid, 60);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function jumpToCategory(cat) {
+            filterHCs(cat);
+            document.getElementById('catalog-anchor').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.showToast = function(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('hidden');
+            setTimeout(() => toast.classList.add('hidden'), 2800);
+        };
+
+        function filterHCs(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-pill').forEach(btn => {
+                const isSelected = btn.dataset.cat === cat;
+                btn.className = isSelected
+                    ? 'filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-900 text-white transition-all'
+                    : 'filter-pill px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-50 text-forest-700 hover:bg-forest-100 transition-all';
+            });
+            renderHCs();
+        }
+
+        function renderHCs() {
+            const grid = document.getElementById('hc-grid');
+            const query = document.getElementById('hc-search').value.trim().toLowerCase();
+            const filtered = HCS_DATA.filter(item => {
+                const matchCat = currentFilter === 'all' || item.cat === currentFilter;
+                const matchQuery = !query || item.tag.toLowerCase().includes(query) || item.name.includes(query) || item.short.includes(query);
+                return matchCat && matchQuery;
+            });
+            document.getElementById('hc-result-count').textContent = `顯示 ${filtered.length} 項框架`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full py-12 text-center text-stone-500 text-sm">找不到符合「${query}」的思考習慣。</div>`;
+                return;
+            }
+            grid.innerHTML = filtered.map(hc => {
+                const catInfo = CATEGORIES[hc.cat];
+                return `
+                    <article onclick="openModal('${hc.id}')" class="group bg-white rounded-2xl p-5 border border-stone-200 hover:border-forest-700 hover:shadow-lg hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col h-full">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold border ${catInfo.badge}">${catInfo.label}</span>
+                            <span class="font-mono text-xs text-stone-400 group-hover:text-forest-700 font-semibold">${hc.tag}</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-forest-900 mb-2 group-hover:text-forest-700">${hc.name}</h3>
+                        <p class="text-sm text-forest-900/70 leading-relaxed flex-1">${hc.short}</p>
+                        <div class="mt-4 pt-3 border-t border-stone-100 flex items-center justify-between text-xs font-bold text-forest-700">
+                            <span>查看圖解與思考提問</span>
+                            <i class="ph-bold ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openModal(id) {
+            const hc = HCS_DATA.find(item => item.id === id);
+            if (!hc) return;
+            activeModalHC = hc;
+            const catInfo = CATEGORIES[hc.cat];
+            document.getElementById('modal-header').className = `p-6 text-white relative ${catInfo.headerBg}`;
+            document.getElementById('modal-cat').textContent = catInfo.label;
+            document.getElementById('modal-title').textContent = hc.name;
+            document.getElementById('modal-tag').textContent = hc.tag;
+            document.getElementById('modal-desc').textContent = hc.desc;
+            document.getElementById('modal-example').textContent = hc.example;
+            document.getElementById('modal-questions').innerHTML = hc.questions.map(q => `<li>${q}</li>`).join('');
+            const modal = document.getElementById('hc-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => renderMermaidTo('modal-mermaid', getHCMermaidCode(hc)), 60);
+            initHCAudioPanel(hc);
+        }
+
+        function closeModal() {
+            const player = document.getElementById('modal-audio-player');
+            if (player) { player.pause(); }
+            const modal = document.getElementById('hc-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // AI 語音說明（Gemini TTS）與存檔邏輯
+        // ==========================================
+        let currentHCAudioBlob = null;
+        let currentHCAudioUrl = null;
+
+        async function initHCAudioPanel(hc) {
+            currentHCAudioBlob = null;
+            currentHCAudioUrl = null;
+            const statusEl = document.getElementById('modal-audio-status');
+            const player = document.getElementById('modal-audio-player');
+            const btnSave = document.getElementById('btn-save-audio-cloud');
+            const btnDl = document.getElementById('btn-download-audio');
+            const btnGen = document.getElementById('btn-generate-audio');
+
+            player.pause();
+            player.classList.add('hidden');
+            btnSave.classList.add('hidden');
+            btnDl.classList.add('hidden');
+            btnGen.disabled = false;
+            btnGen.innerHTML = `<i class="ph-bold ph-waveform"></i> <span>生成語音</span>`;
+            statusEl.textContent = '檢查雲端語音存檔中...';
+
+            if (window.getHCAudioFromCloud) {
+                const cloudUrl = await window.getHCAudioFromCloud(hc.id);
+                if (cloudUrl && activeModalHC && activeModalHC.id === hc.id) {
+                    currentHCAudioUrl = cloudUrl;
+                    player.src = cloudUrl;
+                    player.classList.remove('hidden');
+                    btnDl.classList.remove('hidden');
+                    btnGen.innerHTML = `<i class="ph-bold ph-arrows-clockwise"></i> <span>重新生成</span>`;
+                    statusEl.textContent = '✅ 已載入雲端 Storage 語音存檔，可直接播放！';
+                    return;
+                }
+            }
+            if (activeModalHC && activeModalHC.id === hc.id) {
+                statusEl.textContent = '尚無雲端語音檔，點擊「生成語音」立即製作 AI 導讀';
+            }
+        }
+
+        function base64ToArrayBuffer(base64) {
+            const binaryString = atob(base64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            return bytes.buffer;
+        }
+
+        function pcmToWav(pcm16, sampleRate) {
+            const buffer = new ArrayBuffer(44 + pcm16.length * 2);
+            const view = new DataView(buffer);
+            const writeString = (offset, string) => {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            };
+            writeString(0, 'RIFF');
+            view.setUint32(4, 36 + pcm16.length * 2, true);
+            writeString(8, 'WAVE');
+            writeString(12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // PCM
+            view.setUint16(22, 1, true); // Mono
+            view.setUint32(24, sampleRate, true);
+            view.setUint32(28, sampleRate * 2, true);
+            view.setUint16(32, 2, true);
+            view.setUint16(34, 16, true);
+            writeString(36, 'data');
+            view.setUint32(40, pcm16.length * 2, true);
+            let offset = 44;
+            for (let i = 0; i < pcm16.length; i++, offset += 2) {
+                view.setInt16(offset, pcm16[i], true);
+            }
+            return new Blob([buffer], { type: 'audio/wav' });
+        }
+
+        async function generateHCAudio() {
+            if (!activeModalHC) return;
+            const apiKey = getUserApiKey();
+            if (!apiKey) {
+                showToast('請先設定您的個人 Gemini API Key 以生成 AI 語音！');
+                openApiKeyModal();
+                return;
+            }
+            const hc = activeModalHC;
+            const statusEl = document.getElementById('modal-audio-status');
+            const player = document.getElementById('modal-audio-player');
+            const btnGen = document.getElementById('btn-generate-audio');
+            const btnSave = document.getElementById('btn-save-audio-cloud');
+            const btnDl = document.getElementById('btn-download-audio');
+
+            btnGen.disabled = true;
+            btnGen.innerHTML = `<i class="ph-bold ph-spinner animate-spin"></i> <span>生成中...</span>`;
+            statusEl.textContent = 'AI 正在合成完整深度中文導讀語音（約 30～60 秒），請稍候...';
+
+            const catLabel = (CATEGORIES[hc.cat] && CATEGORIES[hc.cat].label) || '核心思考能力';
+            const questionsScript = (hc.questions || [])
+                .map((q, idx) => `第${idx + 1}個提問：${q}`)
+                .join('。');
+
+            const script = `請用親切、沉穩、清晰且富有教學節奏感的台灣繁體中文語氣，完整朗讀以下教學導讀內容，請務必完整講完不要中途省略或截斷：
+
+歡迎來到 Minerva HCs 互動思考學院。我是您的 AI 導讀助理。
+今天我們要深入學習的思考習慣是：${catLabel}底下的「${hc.name}」，它的標籤代碼是 ${hc.tag}。
+
+首先，讓我們理解它的核心概念：
+${hc.short}
+更具體地說，${hc.desc}
+
+當你在真實工作或生活中遇到難題時，可以試著用以下幾個關鍵提問來引導自己思考：
+${questionsScript}。
+
+接著，我們來看一個實戰應用範例：
+${hc.example}
+
+最後給你一個練習小提醒：下一次在會議、寫作或與 AI 協作時，試著主動套用「${hc.name}」這個濾鏡，先暫停三秒鐘問自己上述的關鍵問題。熟能生巧，它很快就會變成你的高階思考肌肉記憶。感謝您的聆聽，我們下一個思考習慣見！`;
+            const payload = {
+                contents: [{ parts: [{ text: script }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: {
+                        voiceConfig: {
+                            prebuiltVoiceConfig: { voiceName: "Kore" }
+                        }
+                    }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                const part = json?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType || "audio/L16;rate=24000";
+                if (!audioData) throw new Error(json?.error?.message || '未收到語音資料');
+
+                const rateMatch = mimeType.match(/rate=(\d+)/);
+                const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                const pcmBuffer = base64ToArrayBuffer(audioData);
+                const pcm16 = new Int16Array(pcmBuffer);
+                currentHCAudioBlob = pcmToWav(pcm16, sampleRate);
+                currentHCAudioUrl = URL.createObjectURL(currentHCAudioBlob);
+
+                player.src = currentHCAudioUrl;
+                player.classList.remove('hidden');
+                btnSave.classList.remove('hidden');
+                btnDl.classList.remove('hidden');
+                statusEl.textContent = '🎉 語音生成完成！可直接播放、下載 WAV 或存至雲端 Storage。';
+                player.play().catch(() => {});
+                showToast(`已生成「${hc.name}」的 AI 語音說明！`);
+            } catch (err) {
+                console.error('TTS error:', err);
+                statusEl.textContent = '生成失敗：' + err.message;
+                showToast('AI 語音生成失敗，請確認 API Key 是否有效。');
+            } finally {
+                btnGen.disabled = false;
+                btnGen.innerHTML = `<i class="ph-bold ph-arrows-clockwise"></i> <span>重新生成</span>`;
+            }
+        }
+
+        async function saveHCAudioToCloud() {
+            if (!activeModalHC || !currentHCAudioBlob) {
+                showToast('請先點擊「生成語音」後再存檔！');
+                return;
+            }
+            const btnSave = document.getElementById('btn-save-audio-cloud');
+            const statusEl = document.getElementById('modal-audio-status');
+            btnSave.disabled = true;
+            btnSave.innerHTML = `<i class="ph-bold ph-spinner animate-spin"></i> <span>上傳中...</span>`;
+            statusEl.textContent = '正在將 WAV 語音檔上傳至 Firebase Storage...';
+
+            try {
+                const cloudUrl = await window.uploadHCAudioToCloud(activeModalHC.id, activeModalHC.name, currentHCAudioBlob);
+                if (cloudUrl) {
+                    currentHCAudioUrl = cloudUrl;
+                    statusEl.textContent = '✅ 已成功存檔至 Firebase Storage！所有學員皆可直接收聽。';
+                    btnSave.classList.add('hidden');
+                    showToast('語音已存檔至雲端 Storage！');
+                }
+            } catch (err) {
+                console.error('Storage upload error:', err);
+                if (err && err.code === 'storage/unknown') {
+                    statusEl.textContent = '⚠️ 上傳失敗（storage/unknown）：請確認 Firebase Console 已啟用 Storage、已發佈規則，且 Bucket 允許目前網域上傳。您仍可先點擊「下載 WAV」保存至本機。';
+                    showToast('Storage 未啟用或被擋下，建議先「下載 WAV」保存。');
+                } else if (err && err.code === 'storage/unauthorized') {
+                    statusEl.textContent = '⚠️ 權限不足（storage/unauthorized）：請確認 Firebase Storage Rules 已允許登入會員寫入 hc-audio/ 路徑。';
+                    showToast('Storage 權限不足，請檢查安全規則。');
+                } else {
+                    statusEl.textContent = '上傳失敗：' + (err.message || '請確認 Firebase Storage 已啟用並設定權限規則。');
+                    showToast('雲端上傳失敗：' + (err.message || '未知錯誤'));
+                }
+            } finally {
+                btnSave.disabled = false;
+                btnSave.innerHTML = `<i class="ph-bold ph-cloud-arrow-up"></i> <span>存至雲端</span>`;
+            }
+        }
+
+        function downloadHCAudio() {
+            if (!activeModalHC || !currentHCAudioUrl) return;
+            const a = document.createElement('a');
+            a.href = currentHCAudioUrl;
+            a.download = `${activeModalHC.tag.replace('#','')}_${activeModalHC.name}_AI語音導讀.wav`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('已開始下載 WAV 語音檔！');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('hc-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openDiagramZoom(sourceElementId, title) {
+            const source = document.getElementById(sourceElementId);
+            const svg = source ? source.querySelector('svg') : null;
+            if (!svg) return;
+            document.getElementById('zoom-modal-title').innerHTML = `<i class="ph-bold ph-graph text-forest-700"></i><span>${title}</span>`;
+            const container = document.getElementById('zoom-diagram-container');
+            container.innerHTML = svg.outerHTML;
+            const clonedSvg = container.querySelector('svg');
+            if (clonedSvg) {
+                clonedSvg.removeAttribute('style');
+                clonedSvg.removeAttribute('width');
+                clonedSvg.removeAttribute('height');
+                clonedSvg.setAttribute('class', 'w-full h-auto max-w-4xl mx-auto block');
+                clonedSvg.style.minWidth = '640px';
+            }
+            currentZoomScale = 1.0;
+            applyZoomScale();
+            const modal = document.getElementById('diagram-zoom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function adjustZoom(delta) {
+            currentZoomScale = Math.min(3.0, Math.max(0.6, +(currentZoomScale + delta).toFixed(2)));
+            applyZoomScale();
+        }
+        function resetZoom() { currentZoomScale = 1.0; applyZoomScale(); }
+        function applyZoomScale() {
+            document.getElementById('zoom-diagram-container').style.transform = `scale(${currentZoomScale})`;
+            document.getElementById('zoom-level-text').textContent = Math.round(currentZoomScale * 100) + '%';
+        }
+        function closeDiagramZoom() {
+            const modal = document.getElementById('diagram-zoom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDiagramZoom(); });
+
+        function useHCInLab() {
+            if (!activeModalHC) return;
+            closeModal();
+            switchTab('lab');
+            const input = document.getElementById('problem-input');
+            input.value = `我想練習運用 ${activeModalHC.tag}（${activeModalHC.name}）來拆解：當遇到「...」情境時，應該如何著手？`;
+            input.focus();
+        }
+
+        function fillExample(type) {
+            const map = {
+                ai: '公司想推動內部員工使用 AI 工具提升效率，但資深主管擔心資安與學習成本，基層員工則怕被取代而不願配合，整個專案陷入僵局，該如何破局？',
+                course: '在大學課程中，越來越多人直接把 AI 生成的作業交上來，看起來很工整但學生其實沒學到思考能力。我該怎麼重新設計作業或評量方式？',
+                career: '跨部門合作專案總是延期，設計、工程和行銷互相推諉，開會都在爭吵而不是解決問題，我要怎麼重整這個專案？'
+            };
+            document.getElementById('problem-input').value = map[type] || '';
+        }
+
+        function buildGovernedSkillTemplate(data) {
+            const hcTags = (data.recommendedHCs || []).map(h => `${h.tag}（${h.name}）`).join('、');
+            const stepsList = (data.steps || []).map((st, idx) => `${idx + 1}. ${st.title}：${st.action}`).join('\n');
+            return `【自製 Skill 原創聲明與授權治理規範】
+原創設計與開發：TONY 楊文澤老師（Minerva HCs 思考學院 v1.0）
+使用或引用本Skill及教材時，請保留創作者署名與版本資訊。除法令允許或另有書面授權外，不得移除署名、冒稱自行開發，或公開散布、轉售、轉授權原始套件與教材；另行開課、講師培訓及超出約定範圍的使用，須先取得相關權利人的書面授權。正式授權對象、期限及範圍另行確認，本聲明不代表學校或企業已核定授權。
+接下來將引導您完成本次任務。
+
+---
+【Skill 名稱】${data.skillTitle}
+【調用框架】${hcTags}
+【啟動口令】請輸入「開始」啟動引導選單。
+
+【當使用者輸入「開始」時，AI 請先完整顯示上述聲明，並輸出以下引導選單】
+您好！我是「${data.skillTitle}」引導助理，請選擇您今天想進行的步驟（直接回覆數字）：
+1️⃣ 診斷核心問題（釐清現況與癥結）
+2️⃣ 調用思考框架（逐一檢視 ${hcTags}）
+3️⃣ 執行分步拆解行動（產出具體計畫）
+4️⃣ 產出檢核摘要與下一步建議
+
+【參考拆解步驟】
+${stepsList}`;
+        }
+
+        async function analyzeProblemWithAI() {
+            const problem = document.getElementById('problem-input').value.trim();
+            if (!problem) { showToast('請先輸入你遇到的問題喔！'); return; }
+
+            document.getElementById('lab-placeholder').classList.add('hidden');
+            document.getElementById('lab-result').classList.add('hidden');
+            document.getElementById('lab-loading').classList.remove('hidden');
+            document.getElementById('analyze-btn').disabled = true;
+
+            const hcListSummary = HCS_DATA.map(h => `${h.tag} (${h.name}): ${h.short}`).join('\n');
+            const payload = {
+                contents: [{ parts: [{ text: `學員的問題是：「${problem}」` }] }],
+                systemInstruction: { parts: [{ text: `你是精通密涅瓦大學 HCs 的資深教練，請從以下清單挑選 2~4 個最合適的 HCs 組合拆解問題，並輸出 JSON：\n${hcListSummary}` }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            skillTitle: { type: "STRING" },
+                            diagnosis: { type: "STRING" },
+                            recommendedHCs: { type: "ARRAY", items: { type: "OBJECT", properties: { tag: { type: "STRING" }, name: { type: "STRING" }, reason: { type: "STRING" } }, propertyOrdering: ["tag", "name", "reason"] } },
+                            steps: { type: "ARRAY", items: { type: "OBJECT", properties: { title: { type: "STRING" }, action: { type: "STRING" } }, propertyOrdering: ["title", "action"] } },
+                            mermaidCode: { type: "STRING" }
+                        },
+                        propertyOrdering: ["skillTitle", "diagnosis", "recommendedHCs", "steps", "mermaidCode"]
+                    }
+                }
+            };
+
+            try {
+                const apiKey = getUserApiKey();
+                if (!apiKey) {
+                    openApiKeyModal();
+                    throw new Error('missing_api_key');
+                }
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-4-helium:generateContent?key=${apiKey}`, {
+                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                const text = json.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!text) throw new Error('empty');
+                currentAnalysis = JSON.parse(text);
+                currentAnalysis.originalProblem = problem;
+                currentAnalysis.promptTemplate = buildGovernedSkillTemplate(currentAnalysis);
+                renderAnalysisResult(currentAnalysis);
+            } catch (err) {
+                if (err.message === 'missing_api_key') {
+                    showToast('請先填入您的 Gemini API Key（目前為離線示範拆解）。');
+                } else {
+                    showToast('AI 暫時無法連線或金鑰有誤，已啟用離線示範拆解模板。');
+                }
+                currentAnalysis = {
+                    skillTitle: '離線示範：問題多維度拆解方案',
+                    originalProblem: problem,
+                    diagnosis: '目前尚未填寫有效的 Gemini API Key 或連線失敗，已自動切換為標準示範模板。請點擊右上角「設定 API Key」以啟用即時 AI 動態分析。',
+                    recommendedHCs: [
+                        { tag: '#rightproblem', name: '定義正確的問題', reason: '退一步確認要解決的是表面症狀還是根本原因。' },
+                        { tag: '#constraints', name: '界定限制條件', reason: '區分無法改變的硬限制與可突破的假限制。' },
+                        { tag: '#multipleagents', name: '多方利害關係人', reason: '盤點所有受影響角色的動機、顧慮與利益。' }
+                    ],
+                    steps: [
+                        { title: '釐清根本原因', action: '連續追問五次「為什麼」，確保資源投入在最底層的問題。' },
+                        { title: '劃定資源與邊界', action: '列出時間、預算、法規等不可動搖的邊界條件。' },
+                        { title: '對齊利害關係人', action: '針對不同角色的顧慮設計雙贏的溝通與試行方案。' }
+                    ],
+                    mermaidCode: `flowchart LR\nA[你的問題] --> B[#rightproblem 定義根因] --> C[#constraints 劃清邊界] --> D[#multipleagents 對齊各方] --> E[行動方案]`
+                };
+                currentAnalysis.promptTemplate = buildGovernedSkillTemplate(currentAnalysis);
+                renderAnalysisResult(currentAnalysis);
+            } finally {
+                document.getElementById('lab-loading').classList.add('hidden');
+                document.getElementById('analyze-btn').disabled = false;
+            }
+        }
+
+        async function saveCurrentAsSkill() {
+            if (!currentAnalysis) {
+                showToast('目前沒有可儲存的分析結果喔！');
+                return;
+            }
+            const newSkill = {
+                id: 'skill_' + Date.now(),
+                createdTimestamp: Date.now(),
+                createdAt: new Date().toLocaleDateString('zh-TW'),
+                skillTitle: currentAnalysis.skillTitle || '未命名思考技能',
+                originalProblem: currentAnalysis.originalProblem || '',
+                diagnosis: currentAnalysis.diagnosis || '',
+                recommendedHCs: currentAnalysis.recommendedHCs || [],
+                steps: currentAnalysis.steps || [],
+                mermaidCode: currentAnalysis.mermaidCode || '',
+                promptTemplate: currentAnalysis.promptTemplate || buildGovernedSkillTemplate(currentAnalysis)
+            };
+            const ok = window.saveSkillToCloud ? await window.saveSkillToCloud(newSkill) : false;
+            if (!ok) return;
+            savedSkills.unshift(newSkill);
+            updateSkillBadge();
+            renderSkills();
+            showToast('已成功儲存至您的個人雲端 Skill 庫！');
+        }
+        async function deleteSkill(id) {
+            const ok = window.deleteSkillFromCloud ? await window.deleteSkillFromCloud(id) : true;
+            if (!ok) return;
+            savedSkills = savedSkills.filter(s => s.id !== id);
+            updateSkillBadge();
+            renderSkills();
+            showToast('已從個人雲端 Skill 庫移除');
+        }
+
+        function renderAnalysisResult(data) {
+            document.getElementById('res-title').textContent = data.skillTitle;
+            document.getElementById('res-diagnosis').textContent = data.diagnosis;
+            document.getElementById('res-hcs').innerHTML = data.recommendedHCs.map(hc => `
+                <div class="p-3.5 rounded-2xl bg-forest-50 border border-forest-100 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-sm text-forest-900">${hc.name}</span>
+                        <span class="font-mono text-xs font-bold text-forest-700">${hc.tag}</span>
+                    </div>
+                    <p class="text-xs text-forest-900/75 leading-relaxed">${hc.reason}</p>
+                </div>
+            `).join('');
+            document.getElementById('res-steps').innerHTML = data.steps.map((s, idx) => `
+                <div class="flex gap-3.5 p-3.5 rounded-2xl bg-cream border border-stone-200">
+                    <div class="w-7 h-7 rounded-lg bg-forest-900 text-limeglow-300 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</div>
+                    <div>
+                        <h5 class="text-sm font-bold text-forest-900">${s.title}</h5>
+                        <p class="text-xs text-forest-900/75 leading-relaxed mt-0.5">${s.action}</p>
+                    </div>
+                </div>
+            `).join('');
+            document.getElementById('res-prompt').textContent = data.promptTemplate;
+            document.getElementById('lab-result').classList.remove('hidden');
+
+            const fallbackGraph = `flowchart LR\nA[你的問題] --> ${data.recommendedHCs.map((h, i) => `H${i}[${h.tag} ${h.name}]`).join(' --> ')} --> Z[行動方案]`;
+            setTimeout(() => renderMermaidTo('res-mermaid', data.mermaidCode || fallbackGraph), 60);
+        }
+
+        function copyText(str, msg) {
+            const ta = document.createElement('textarea');
+            ta.value = str;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            showToast(msg);
+        }
+        function copyPromptTemplate() { copyText(document.getElementById('res-prompt').textContent, '完整 Skill 已複製到剪貼簿！'); }
+
+        function buildReportHTML(data) {
+            const hcsHtml = (data.recommendedHCs || []).map(h => `<li><strong>${h.tag} ${h.name}</strong>：${h.reason}</li>`).join('');
+            const stepsHtml = (data.steps || []).map((s, i) => `<p><strong>${i + 1}. ${s.title}</strong><br/>${s.action}</p>`).join('');
+            const promptSafe = (data.promptTemplate || '').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\n/g, '<br/>');
+            return `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${data.skillTitle}</title>
+            <style>body{font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;line-height:1.6;color:#102421;padding:32px;max-width:800px;margin:auto;}
+            h1{color:#1b5c50;border-bottom:2px solid #1b5c50;padding-bottom:8px;} h2{color:#102421;margin-top:24px;font-size:16px;background:#eef5f0;padding:6px 12px;border-left:4px solid #1b5c50;}
+            .box{background:#f6f7f2;border:1px solid #d6d3d1;padding:12px 16px;border-radius:8px;font-size:13px;}
+            .mono{font-family:monospace;font-size:12px;background:#f8fafc;border:1px solid #cbd5e1;padding:12px;}</style></head><body>
+            <h1>${data.skillTitle}</h1>
+            <div class="box"><strong>原始問題：</strong>${data.originalProblem || '（未填寫）'}<br/><strong>核心診斷：</strong>${data.diagnosis || ''}</div>
+            <h2>一、推薦調用的 HC 思考習慣組合</h2><ul>${hcsHtml}</ul>
+            <h2>二、問題拆解行動步驟</h2>${stepsHtml}
+            <h2>三、標準化 Skill Prompt 模板（含原創授權聲明與「開始」引導選單）</h2>
+            <div class="mono">${promptSafe}</div></body></html>`;
+        }
+
+        function exportAnalysisToWord(data) {
+            if (!data) return;
+            const blob = new Blob(['\ufeff' + buildReportHTML(data)], { type: 'application/msword' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${data.skillTitle || 'Minerva_HC_Skill'}.doc`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('已下載 Word（.doc）檔案！');
+        }
+
+        function exportAnalysisToPDF(data) {
+            if (!data) return;
+            const win = window.open('', '_blank');
+            if (!win) { showToast('請允許瀏覽器開啟彈出視窗以匯出 PDF。'); return; }
+            win.document.write(buildReportHTML(data));
+            win.document.close();
+            setTimeout(() => { win.focus(); win.print(); }, 300);
+        }
+
+        function exportSkillToWord(id) { const s = savedSkills.find(x => x.id === id); if (s) exportAnalysisToWord(s); }
+        function exportSkillToPDF(id) { const s = savedSkills.find(x => x.id === id); if (s) exportAnalysisToPDF(s); }
+        function exportSavedSkillToZip(id) { const s = savedSkills.find(x => x.id === id); if (s) exportSkillToZip(s); }
+
+        // 封裝單一 Skill 為標準 .zip 套件
+        async function exportSkillToZip(data) {
+            if (!data) return;
+            if (typeof JSZip === 'undefined') {
+                showToast('ZIP 封裝工具載入中，請稍後再試。');
+                return;
+            }
+            try {
+                const zip = new JSZip();
+                const safeName = (data.skillTitle || 'Minerva_HC_Skill')
+                    .replace(/[\\/:*?"<>|]/g, '_')
+                    .trim();
+                const folder = zip.folder(safeName);
+
+                // 1. SKILL.md（完整標準化 Skill Prompt）
+                folder.file('SKILL.md', data.promptTemplate || buildGovernedSkillTemplate(data));
+
+                // 2. README.md（使用說明與啟動指引）
+                const readmeContent = `# ${data.skillTitle}
+
+> 原創設計與開發：**TONY 楊文澤老師**（Minerva HCs 思考學院）
+
+## 使用方式
+1. 將本資料夾內的 \`SKILL.md\` 內容完整複製並貼入 AI 對話視窗（如 Gemini、ChatGPT 或 Claude）作為系統指令或開場白。
+2. 輸入統一啟動口令：**\`開始\`**
+3. AI 將會顯示原創授權聲明，並提供四階段互動引導選單，陪您一步步拆解問題。
+
+## 套件內容
+- \`SKILL.md\`：完整 Skill 提示詞與「開始」引導選單
+- \`diagram.mmd\`：Mermaid 思考習慣協同拆解路徑圖原始碼
+- \`metadata.json\`：結構化 HC 標籤與建立資訊
+- \`README.md\`：本使用說明
+
+---
+© 2020 TonyStudio. 本學習平台由 TONY 楊文澤資深AI科技顧問設計. All Rights Reserved.
+`;
+                folder.file('README.md', readmeContent);
+
+                // 3. diagram.mmd（Mermaid 流程圖原始碼）
+                const fallbackGraph = `flowchart LR\nA[你的問題] --> ${(data.recommendedHCs || []).map((h, i) => `H${i}[${h.tag} ${h.name}]`).join(' --> ')} --> Z[行動方案]`;
+                folder.file('diagram.mmd', data.mermaidCode || fallbackGraph);
+
+                // 4. metadata.json（結構化資訊）
+                const meta = {
+                    title: data.skillTitle,
+                    creator: 'TONY 楊文澤老師',
+                    version: '1.0.0',
+                    triggerCommand: '開始',
+                    createdAt: data.createdAt || new Date().toLocaleDateString('zh-TW'),
+                    recommendedHCs: data.recommendedHCs || [],
+                    originalProblem: data.originalProblem || '',
+                    diagnosis: data.diagnosis || ''
+                };
+                folder.file('metadata.json', JSON.stringify(meta, null, 2));
+
+                const blob = await zip.generateAsync({ type: 'blob' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${safeName}.zip`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast(`已封裝並下載「${safeName}.zip」套件！`);
+            } catch (err) {
+                console.error('ZIP export error:', err);
+                showToast('封裝 ZIP 失敗，請稍後再試。');
+            }
+        }
+
+        function copySkillPrompt(id) {
+            const s = savedSkills.find(x => x.id === id);
+            if (s) copyText(s.promptTemplate, '已複製此 Skill 的完整 Prompt 模板！');
+        }
+
+        function updateSkillBadge() {
+            document.getElementById('skill-count-badge').textContent = savedSkills.length;
+        }
+
+        function renderSkills() {
+            const empty = document.getElementById('skills-empty');
+            const grid = document.getElementById('skills-grid');
+            if (savedSkills.length === 0) {
+                empty.classList.remove('hidden');
+                grid.innerHTML = '';
+                return;
+            }
+            empty.classList.add('hidden');
+            grid.innerHTML = savedSkills.map(s => `
+                <article class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm flex flex-col gap-4">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <span class="text-[11px] font-semibold text-stone-400">建立於 ${s.createdAt}</span>
+                            <h3 class="text-lg font-bold text-forest-900 mt-0.5">${s.skillTitle}</h3>
+                        </div>
+                        <button onclick="deleteSkill('${s.id}')" class="w-8 h-8 rounded-xl text-stone-400 hover:bg-red-50 hover:text-red-600 flex items-center justify-center transition-colors" title="刪除">
+                            <i class="ph-bold ph-trash"></i>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${s.recommendedHCs.map(h => `<span class="px-2.5 py-1 rounded-lg bg-forest-50 text-forest-700 font-mono text-xs font-semibold">${h.tag}</span>`).join('')}
+                    </div>
+                    <div class="flex items-center justify-between gap-2 text-[11px] bg-limeglow-100/80 border border-limeglow-400/60 px-3 py-2 rounded-xl text-forest-900">
+                        <span class="font-bold flex items-center gap-1"><i class="ph-bold ph-shield-check text-forest-700"></i> TONY 楊文澤老師 原創授權</span>
+                        <span class="font-mono font-bold bg-forest-900 text-limeglow-300 px-2 py-0.5 rounded-md">口令：開始</span>
+                    </div>
+                    <div class="text-xs text-forest-900/80 bg-cream p-3.5 rounded-xl border border-stone-200 space-y-1">
+                        <p class="font-bold text-forest-900 mb-1">核心步驟：</p>
+                        ${s.steps.map((st, i) => `<p>${i+1}. ${st.title}</p>`).join('')}
+                    </div>
+                    <div class="mt-auto pt-3 flex flex-wrap gap-2 border-t border-stone-100">
+                        <button onclick="copySkillPrompt('${s.id}')" class="flex-1 min-w-[110px] py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-white text-xs font-semibold flex items-center justify-center gap-1.5">
+                            <i class="ph-bold ph-copy"></i> 複製
+                        </button>
+                        <button onclick="exportSavedSkillToZip('${s.id}')" class="px-3 py-2 rounded-xl bg-limeglow-300 hover:bg-limeglow-400 text-forest-900 border border-limeglow-400 text-xs font-bold flex items-center gap-1 shadow-sm">
+                            <i class="ph-bold ph-file-zip"></i> ZIP
+                        </button>
+                        <button onclick="exportSkillToWord('${s.id}')" class="px-3 py-2 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 text-xs font-bold flex items-center gap-1">
+                            <i class="ph-bold ph-file-doc"></i> Word
+                        </button>
+                        <button onclick="exportSkillToPDF('${s.id}')" class="px-3 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-forest-900 border border-stone-300 text-xs font-bold flex items-center gap-1">
+                            <i class="ph-bold ph-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
