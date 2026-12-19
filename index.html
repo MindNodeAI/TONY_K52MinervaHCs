@@ -493,6 +493,23 @@
                                 真實世界的難題很少單靠一個框架就能解決。通常需要用 <strong>#rightproblem</strong> 找根因、用 <strong>#constraints</strong> 劃邊界、用 <strong>#multipleagents</strong> 處理人，最後用 <strong>#thesis</strong> 清楚溝通。
                             </p>
                         </div>
+
+                        <!-- 歷史拆解案例庫（雲端 Firestore 查詢） -->
+                        <div class="bg-white rounded-3xl p-5 border border-stone-200 shadow-sm space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-sm font-bold text-forest-900 flex items-center gap-1.5">
+                                    <i class="ph-fill ph-clock-counter-clockwise text-forest-700"></i> 歷史拆解案例庫
+                                </h3>
+                                <span id="lab-cases-count" class="text-[11px] font-bold bg-forest-50 text-forest-700 px-2 py-0.5 rounded-full border border-forest-100">0 筆</span>
+                            </div>
+                            <div class="relative">
+                                <i class="ph ph-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                                <input type="text" id="lab-cases-search" oninput="renderLabCases()" placeholder="搜尋歷史案例關鍵字..." class="w-full pl-8 pr-3 py-2 rounded-xl border border-stone-200 bg-cream text-xs focus:outline-none focus:ring-2 focus:ring-forest-700">
+                            </div>
+                            <div id="lab-cases-list" class="space-y-2 max-h-64 overflow-y-auto pr-1">
+                                <p class="text-xs text-stone-400 text-center py-4">尚無儲存的拆解案例</p>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- 右欄：結果區 -->
@@ -518,6 +535,9 @@
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <span class="text-xs font-bold uppercase tracking-wider text-forest-700">AI 診斷報告與拆解藍圖</span>
                                     <div class="flex flex-wrap gap-2">
+                                        <button onclick="saveCurrentCaseToCloud()" id="btn-save-case" class="px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-600 text-white text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
+                                            <i class="ph-bold ph-floppy-disk"></i> 儲存案例
+                                        </button>
                                         <button onclick="exportSkillToZip(currentAnalysis)" class="px-3 py-1.5 rounded-lg bg-limeglow-300 hover:bg-limeglow-400 text-forest-900 border border-limeglow-400 text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
                                             <i class="ph-bold ph-file-zip"></i> 下載 ZIP 套件
                                         </button>
@@ -536,9 +556,40 @@
                                 <p id="res-diagnosis" class="text-sm text-forest-900/75 leading-relaxed"></p>
                             </div>
 
+                            <!-- AI 語音解說播放器（摘要 / 深入探索 雙模式 + 雲端 Storage） -->
+                            <div class="bg-forest-50/90 rounded-2xl p-4 border border-forest-200 space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 rounded-lg bg-forest-900 text-limeglow-300 flex items-center justify-center shrink-0">
+                                            <i class="ph-bold ph-speaker-high text-base"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-xs font-bold text-forest-900">AI 語音解說（Gemini TTS）</h4>
+                                            <p id="lab-audio-status" class="text-[11px] text-forest-700">選擇模式後點擊生成，可存至雲端 Storage</p>
+                                        </div>
+                                    </div>
+                                    <div class="inline-flex p-0.5 bg-white rounded-lg border border-forest-200 text-xs font-bold">
+                                        <button type="button" id="lab-audio-mode-summary" onclick="setLabAudioMode('summary')" class="px-2.5 py-1 rounded-md bg-forest-900 text-limeglow-300 transition-all">摘要</button>
+                                        <button type="button" id="lab-audio-mode-deep" onclick="setLabAudioMode('deep')" class="px-2.5 py-1 rounded-md text-forest-700 hover:bg-forest-50 transition-all">深入探索</button>
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" id="btn-gen-lab-audio" onclick="generateLabAudio()" class="px-3 py-1.5 rounded-lg bg-forest-700 hover:bg-forest-600 text-white text-xs font-bold flex items-center gap-1 transition-colors shadow-sm">
+                                        <i class="ph-bold ph-waveform"></i> <span>生成語音</span>
+                                    </button>
+                                    <button type="button" id="btn-save-lab-audio-cloud" onclick="saveLabAudioToCloud()" class="hidden px-3 py-1.5 rounded-lg bg-limeglow-300 hover:bg-limeglow-400 text-forest-900 border border-limeglow-400 text-xs font-bold flex items-center gap-1 transition-colors">
+                                        <i class="ph-bold ph-cloud-arrow-up"></i> <span>存至雲端</span>
+                                    </button>
+                                    <button type="button" id="btn-download-lab-audio" onclick="downloadLabAudio()" class="hidden px-3 py-1.5 rounded-lg bg-white hover:bg-stone-100 text-forest-900 border border-stone-300 text-xs font-bold flex items-center gap-1 transition-colors">
+                                        <i class="ph-bold ph-download-simple"></i> <span>下載 WAV</span>
+                                    </button>
+                                </div>
+                                <audio id="lab-audio-player" controls class="hidden w-full h-10"></audio>
+                            </div>
+
                             <div class="space-y-3">
                                 <h4 class="text-sm font-bold text-forest-900 flex items-center gap-1.5">
-                                    <i class="ph-fill ph-stack text-forest-700"></i> 建議調用的 HC 思考習慣組合
+                                    <i class="ph-fill ph-puzzle-piece text-forest-700"></i> 推薦調用的 HC 思考習慣組合
                                 </h4>
                                 <div id="res-hcs" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                             </div>
@@ -856,6 +907,71 @@
         <span id="toast-msg"></span>
     </div>
 
+    <!-- ==================== TONY 老師 AI 小助理（右下角浮動視窗） ==================== -->
+    <div id="tony-ai-widget" class="fixed bottom-5 right-5 z-[65] flex flex-col items-end gap-3">
+        <!-- 對話框主體 -->
+        <div id="tony-chat-panel" class="hidden relative flex-col bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden fade-in" style="width: 380px; height: 500px; min-width: 300px; min-height: 360px; max-width: 92vw; max-height: 82vh;">
+            <!-- 左上方調整大小拖曳點 -->
+            <div id="tony-resize-handle" title="拖曳左上方調整視窗大小" class="absolute top-0 left-0 w-7 h-7 z-20 cursor-nwse-resize flex items-start justify-start p-1.5 group">
+                <span class="w-3.5 h-3.5 rounded-tl-md border-t-2 border-l-2 border-limeglow-300/90 group-hover:border-white transition-colors"></span>
+            </div>
+
+            <!-- 標題列 -->
+            <div class="bg-forest-900 text-white pl-8 pr-4 py-3 flex items-center justify-between gap-2 shrink-0 select-none">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+                         onerror="this.onerror=null;this.src='https://placehold.co/48x48/1b5c50/d9f97e?text=T';"
+                         alt="TONY 老師" class="w-8 h-8 rounded-full object-cover border border-limeglow-300 shrink-0">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold leading-tight truncate">TONY 老師 AI 小助理</p>
+                        <p id="tony-chat-status" class="text-[10px] text-limeglow-300 truncate">隨時為您解答 HCs 思考習慣</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <!-- 字體大小切換：小 / 中 / 大 -->
+                    <div class="inline-flex bg-white/10 rounded-lg p-0.5 text-[10px] font-bold">
+                        <button type="button" onclick="setTonyChatFont('sm')" id="tony-font-sm" class="px-1.5 py-0.5 rounded-md text-white/70 hover:text-white transition-all">小</button>
+                        <button type="button" onclick="setTonyChatFont('md')" id="tony-font-md" class="px-1.5 py-0.5 rounded-md bg-limeglow-300 text-forest-900 transition-all">中</button>
+                        <button type="button" onclick="setTonyChatFont('lg')" id="tony-font-lg" class="px-1.5 py-0.5 rounded-md text-white/70 hover:text-white transition-all">大</button>
+                    </div>
+                    <button type="button" onclick="toggleTonyChat()" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors" title="收合視窗">
+                        <i class="ph-bold ph-x text-sm"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 對話訊息列表 -->
+            <div id="tony-chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-cream text-sm">
+                <div class="flex items-start gap-2.5">
+                    <div class="w-7 h-7 rounded-full bg-forest-900 text-limeglow-300 flex items-center justify-center text-xs font-bold shrink-0">T</div>
+                    <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-forest-900 shadow-sm leading-relaxed">
+                        嗨！我是 <strong>TONY 老師 AI 小助理</strong>。<br>
+                        您可以問我任何關於 <strong>密涅瓦 24 種 HCs</strong> 的應用、請我幫您練習提問，或直接討論您手上的問題拆解！
+                    </div>
+                </div>
+            </div>
+
+            <!-- 輸入區 -->
+            <form onsubmit="sendTonyChatMessage(event)" class="p-3 bg-white border-t border-stone-200 flex items-end gap-2 shrink-0">
+                <textarea id="tony-chat-input" rows="1" placeholder="輸入問題，按 Enter 送出..." onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault();sendTonyChatMessage(event);}" class="flex-1 resize-none rounded-xl border border-stone-200 bg-cream px-3 py-2 text-sm text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-700 max-h-24"></textarea>
+                <button type="submit" id="tony-chat-send-btn" class="px-3.5 py-2 rounded-xl bg-forest-900 hover:bg-forest-800 text-limeglow-300 font-bold text-sm transition-all shrink-0 flex items-center justify-center">
+                    <i class="ph-bold ph-paper-plane-right text-base"></i>
+                </button>
+            </form>
+        </div>
+
+        <!-- 右下角浮動啟動按鈕 -->
+        <button type="button" onclick="toggleTonyChat()" class="flex items-center gap-2.5 pl-2 pr-4 py-2 rounded-full bg-forest-900 hover:bg-forest-800 text-white shadow-2xl border border-forest-700 transition-all hover:-translate-y-0.5">
+            <img src="https://firebasestorage.googleapis.com/v0/b/k16-tony-ai-wisdom-platform.firebasestorage.app/o/assets%2F6av64EOvvqQNAIoXqcPfHC5BBeF3%2F1787580326393_ChatGPT%20Image%202026%E5%B9%B46%E6%9C%8819%E6%97%A5%20%E4%B8%8A%E5%8D%8811_16_14.png?alt=media&token=3c85de41-f36f-46e5-a97a-7bc7eb83a027"
+                 onerror="this.onerror=null;this.src='https://placehold.co/48x48/1b5c50/d9f97e?text=T';"
+                 alt="TONY 老師" class="w-9 h-9 rounded-full object-cover border-2 border-limeglow-300">
+            <div class="text-left">
+                <p class="text-xs font-bold leading-tight">TONY 老師 AI 助理</p>
+                <p class="text-[10px] text-limeglow-300">點擊諮詢 · 可調大小</p>
+            </div>
+        </button>
+    </div>
+
     <!-- 學員自帶 API Key (BYOK) 設定與申請引導 Modal -->
     <div id="apikey-modal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4 bg-forest-950/65 backdrop-blur-sm" onclick="if(event.target===this) closeApiKeyModal()">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 fade-in">
@@ -1037,8 +1153,9 @@
                 authGate.classList.add("hidden");
                 appShell.classList.remove("hidden");
                 if (window.initMinervaApp) window.initMinervaApp();
-                // 登入後自動從個人雲端 Firestore 載入專屬 Skill 庫
+                // 登入後自動從個人雲端 Firestore 載入專屬 Skill 庫與歷史拆解案例
                 window.loadUserSkillsFromCloud(user.uid);
+                window.loadUserCasesFromCloud(user.uid);
             } else {
                 currentUserProfile = null;
                 adminBtn.classList.add("hidden");
@@ -1130,6 +1247,72 @@
                 }, { merge: true });
             } catch (firestoreErr) {
                 console.warn("Firestore hc_audio metadata write skipped:", firestoreErr);
+            }
+            return downloadUrl;
+        };
+
+        // ==========================================
+        // 個人雲端 Firestore: AI 拆解案例與語音解說 Storage
+        // ==========================================
+        window.loadUserCasesFromCloud = async (uid) => {
+            const targetUid = uid || (auth.currentUser && auth.currentUser.uid);
+            if (!targetUid) return;
+            try {
+                const snap = await getDocs(collection(db, "users", targetUid, "cases"));
+                const cloudCases = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+                cloudCases.sort((a, b) => (b.createdTimestamp || 0) - (a.createdTimestamp || 0));
+                if (window.setCloudCases) window.setCloudCases(cloudCases);
+            } catch (err) {
+                console.error("雲端案例載入失敗:", err);
+            }
+        };
+
+        window.saveCaseToCloud = async (caseObj) => {
+            const user = auth.currentUser;
+            if (!user) {
+                window.showToast("請先登入後再儲存案例！");
+                return false;
+            }
+            try {
+                await setDoc(doc(db, "users", user.uid, "cases", caseObj.id), caseObj, { merge: true });
+                return true;
+            } catch (err) {
+                console.error("雲端案例儲存失敗:", err);
+                window.showToast("案例儲存失敗：" + err.message);
+                return false;
+            }
+        };
+
+        window.deleteCaseFromCloud = async (caseId) => {
+            const user = auth.currentUser;
+            if (!user) return false;
+            try {
+                await deleteDoc(doc(db, "users", user.uid, "cases", caseId));
+                return true;
+            } catch (err) {
+                console.error("雲端案例刪除失敗:", err);
+                window.showToast("案例刪除失敗：" + err.message);
+                return false;
+            }
+        };
+
+        window.uploadCaseAudioToCloud = async (caseId, mode, wavBlob) => {
+            const user = auth.currentUser;
+            if (!user) {
+                window.showToast("請先登入後再上傳語音！");
+                return null;
+            }
+            const fileRef = storageRef(storage, `case-audio/${user.uid}/${caseId}_${mode}.wav`);
+            await uploadBytes(fileRef, wavBlob, { contentType: 'audio/wav' });
+            const downloadUrl = await getDownloadURL(fileRef);
+            const fieldKey = mode === 'deep' ? 'audioDeepUrl' : 'audioSummaryUrl';
+            try {
+                await setDoc(doc(db, "users", user.uid, "cases", caseId), {
+                    [fieldKey]: downloadUrl,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+            } catch (firestoreErr) {
+                console.warn("Firestore case audio URL update skipped:", firestoreErr);
             }
             return downloadUrl;
         };
@@ -1449,6 +1632,10 @@
         let activeModalHC = null;
         let currentAnalysis = null;
         let savedSkills = [];
+        let savedCases = [];
+        let currentLabAudioMode = 'summary'; // 'summary' | 'deep'
+        let currentLabAudioBlob = null;
+        let currentLabAudioUrl = null;
         let currentZoomScale = 1.0;
 
         // BYOK: 學員自帶 API Key 管理
@@ -1506,10 +1693,16 @@
             renderSkills();
         };
 
+        window.setCloudCases = function(cases) {
+            savedCases = cases || [];
+            renderLabCases();
+        };
+
         window.initMinervaApp = function() {
             renderHCs();
             updateSkillBadge();
             renderSkills();
+            renderLabCases();
             renderGlobalMermaid();
             updateApiKeyUI();
         };
@@ -2095,6 +2288,266 @@ ${stepsList}`;
 
             const fallbackGraph = `flowchart LR\nA[你的問題] --> ${data.recommendedHCs.map((h, i) => `H${i}[${h.tag} ${h.name}]`).join(' --> ')} --> Z[行動方案]`;
             setTimeout(() => renderMermaidTo('res-mermaid', data.mermaidCode || fallbackGraph), 60);
+            initLabAudioPanel(data);
+        }
+
+        // ==========================================
+        // AI 問題拆解實驗室：案例儲存 / 查詢 / 語音雙模式
+        // ==========================================
+        function renderLabCases() {
+            const listEl = document.getElementById('lab-cases-list');
+            const countEl = document.getElementById('lab-cases-count');
+            const searchEl = document.getElementById('lab-cases-search');
+            if (!listEl || !countEl) return;
+
+            const query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+            const filtered = savedCases.filter(c => {
+                if (!query) return true;
+                return (c.skillTitle || '').toLowerCase().includes(query)
+                    || (c.originalProblem || '').toLowerCase().includes(query)
+                    || (c.diagnosis || '').toLowerCase().includes(query);
+            });
+
+            countEl.textContent = `${filtered.length} 筆`;
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-stone-400 text-center py-4">${query ? '找不到符合的歷史案例' : '尚無儲存的拆解案例'}</p>`;
+                return;
+            }
+            listEl.innerHTML = filtered.map(c => `
+                <div class="p-3 rounded-xl bg-cream border border-stone-200 hover:border-forest-700 transition-all group">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1 cursor-pointer" onclick="loadLabCase('${c.id}')">
+                            <p class="text-xs font-bold text-forest-900 truncate group-hover:text-forest-700">${c.skillTitle || '未命名案例'}</p>
+                            <p class="text-[11px] text-stone-500 truncate mt-0.5">${c.originalProblem || ''}</p>
+                            <div class="flex items-center gap-1.5 mt-1.5">
+                                <span class="text-[10px] text-stone-400">${c.createdAt || ''}</span>
+                                ${c.audioSummaryUrl ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-forest-50 text-forest-700 font-semibold">含摘要音檔</span>' : ''}
+                                ${c.audioDeepUrl ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-limeglow-100 text-forest-900 font-semibold">含深入音檔</span>' : ''}
+                            </div>
+                        </div>
+                        <button type="button" onclick="deleteLabCase('${c.id}')" class="w-6 h-6 rounded-lg text-stone-400 hover:bg-red-50 hover:text-red-600 flex items-center justify-center shrink-0" title="刪除案例">
+                            <i class="ph-bold ph-trash text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function saveCurrentCaseToCloud() {
+            if (!currentAnalysis) {
+                showToast('目前沒有可儲存的案例報告喔！');
+                return;
+            }
+            const caseId = currentAnalysis.id || ('case_' + Date.now());
+            const caseObj = {
+                id: caseId,
+                createdTimestamp: currentAnalysis.createdTimestamp || Date.now(),
+                createdAt: currentAnalysis.createdAt || new Date().toLocaleDateString('zh-TW'),
+                skillTitle: currentAnalysis.skillTitle || '未命名拆解案例',
+                originalProblem: currentAnalysis.originalProblem || '',
+                diagnosis: currentAnalysis.diagnosis || '',
+                recommendedHCs: currentAnalysis.recommendedHCs || [],
+                steps: currentAnalysis.steps || [],
+                mermaidCode: currentAnalysis.mermaidCode || '',
+                promptTemplate: currentAnalysis.promptTemplate || buildGovernedSkillTemplate(currentAnalysis),
+                audioSummaryUrl: currentAnalysis.audioSummaryUrl || '',
+                audioDeepUrl: currentAnalysis.audioDeepUrl || ''
+            };
+            const ok = window.saveCaseToCloud ? await window.saveCaseToCloud(caseObj) : false;
+            if (!ok) return;
+            currentAnalysis.id = caseId;
+            const idx = savedCases.findIndex(c => c.id === caseId);
+            if (idx >= 0) savedCases[idx] = caseObj;
+            else savedCases.unshift(caseObj);
+            renderLabCases();
+            showToast('已成功儲存至您的歷史拆解案例庫！');
+        }
+
+        function loadLabCase(caseId) {
+            const c = savedCases.find(x => x.id === caseId);
+            if (!c) return;
+            currentAnalysis = { ...c };
+            document.getElementById('problem-input').value = c.originalProblem || '';
+            document.getElementById('lab-placeholder').classList.add('hidden');
+            document.getElementById('lab-loading').classList.add('hidden');
+            renderAnalysisResult(currentAnalysis);
+            showToast(`已載入案例：${c.skillTitle}`);
+        }
+
+        async function deleteLabCase(caseId) {
+            const ok = window.deleteCaseFromCloud ? await window.deleteCaseFromCloud(caseId) : true;
+            if (!ok) return;
+            savedCases = savedCases.filter(c => c.id !== caseId);
+            renderLabCases();
+            showToast('已刪除該筆歷史案例');
+        }
+
+        function setLabAudioMode(mode) {
+            currentLabAudioMode = mode;
+            const btnSum = document.getElementById('lab-audio-mode-summary');
+            const btnDeep = document.getElementById('lab-audio-mode-deep');
+            if (mode === 'summary') {
+                btnSum.className = 'px-2.5 py-1 rounded-md bg-forest-900 text-limeglow-300 transition-all';
+                btnDeep.className = 'px-2.5 py-1 rounded-md text-forest-700 hover:bg-forest-50 transition-all';
+            } else {
+                btnDeep.className = 'px-2.5 py-1 rounded-md bg-forest-900 text-limeglow-300 transition-all';
+                btnSum.className = 'px-2.5 py-1 rounded-md text-forest-700 hover:bg-forest-50 transition-all';
+            }
+            if (currentAnalysis) initLabAudioPanel(currentAnalysis);
+        }
+
+        function initLabAudioPanel(data) {
+            currentLabAudioBlob = null;
+            currentLabAudioUrl = null;
+            const player = document.getElementById('lab-audio-player');
+            const statusEl = document.getElementById('lab-audio-status');
+            const btnSave = document.getElementById('btn-save-lab-audio-cloud');
+            const btnDl = document.getElementById('btn-download-lab-audio');
+            const btnGen = document.getElementById('btn-gen-lab-audio');
+            if (!player || !statusEl) return;
+
+            player.pause();
+            player.classList.add('hidden');
+            btnSave.classList.add('hidden');
+            btnDl.classList.add('hidden');
+            btnGen.disabled = false;
+
+            const savedUrl = currentLabAudioMode === 'deep' ? data.audioDeepUrl : data.audioSummaryUrl;
+            const modeLabel = currentLabAudioMode === 'deep' ? '深入探索' : '快速摘要';
+            if (savedUrl) {
+                currentLabAudioUrl = savedUrl;
+                player.src = savedUrl;
+                player.classList.remove('hidden');
+                btnDl.classList.remove('hidden');
+                btnGen.innerHTML = `<i class="ph-bold ph-arrows-clockwise"></i> <span>重新生成${modeLabel}</span>`;
+                statusEl.textContent = `✅ 已載入雲端「${modeLabel}」語音解說，可直接播放！`;
+            } else {
+                btnGen.innerHTML = `<i class="ph-bold ph-waveform"></i> <span>生成${modeLabel}語音</span>`;
+                statusEl.textContent = `尚無「${modeLabel}」雲端語音檔，點擊立即生成 AI 解說`;
+            }
+        }
+
+        async function generateLabAudio() {
+            if (!currentAnalysis) return;
+            const apiKey = getUserApiKey();
+            if (!apiKey) {
+                showToast('請先設定您的個人 Gemini API Key 以生成 AI 語音！');
+                openApiKeyModal();
+                return;
+            }
+            const mode = currentLabAudioMode;
+            const modeLabel = mode === 'deep' ? '深入探索' : '快速摘要';
+            const statusEl = document.getElementById('lab-audio-status');
+            const player = document.getElementById('lab-audio-player');
+            const btnGen = document.getElementById('btn-gen-lab-audio');
+            const btnSave = document.getElementById('btn-save-lab-audio-cloud');
+            const btnDl = document.getElementById('btn-download-lab-audio');
+
+            btnGen.disabled = true;
+            btnGen.innerHTML = `<i class="ph-bold ph-spinner animate-spin"></i> <span>生成中...</span>`;
+            statusEl.textContent = `AI 正在合成「${modeLabel}」語音解說，請稍候...`;
+
+            const hcsText = (currentAnalysis.recommendedHCs || []).map(h => `${h.name}（${h.tag}）：${h.reason}`).join('。');
+            const stepsText = (currentAnalysis.steps || []).map((s, i) => `第${i + 1}步，${s.title}：${s.action}`).join('。');
+
+            const script = mode === 'summary'
+                ? `請用精簡、清晰、專業的台灣繁體中文語氣，朗讀以下問題拆解的「快速摘要」：\n\n這份診斷報告的主題是：${currentAnalysis.skillTitle}。\n核心診斷如下：${currentAnalysis.diagnosis}\n我們建議優先調用 ${ (currentAnalysis.recommendedHCs || []).map(h => h.name).join('、') } 這幾個思考習慣來組合破局。\n執行重點共有 ${(currentAnalysis.steps || []).length} 個步驟，第一步是${currentAnalysis.steps?.[0]?.title || '釐清根因'}。您可以切換到「深入探索」模式，聽取完整的步驟解說。`
+                : `請用親切、沉穩、清晰且富有顧問指導感的台灣繁體中文語氣，完整朗讀以下「深入探索」語音解說，請務必完整講完不要省略或截斷：\n\n歡迎收聽 AI 問題拆解實驗室的深入探索解說。\n今天要拆解的案例主題是：${currentAnalysis.skillTitle}。\n您原本遇到的問題是：${currentAnalysis.originalProblem || '（未填寫）'}。\n\n首先，來看 AI 的核心診斷：${currentAnalysis.diagnosis}\n\n為了有效突破這個難題，我們為您配對了以下思考習慣組合：${hcsText}。\n\n接下來，請跟著我們一起執行分步驟拆解行動計畫：${stepsText}。\n\n建議您將這份案例儲存下來，也可以下載 Skill 套件，在未來的實務情境中隨時輸入「開始」來引導自己與團隊反覆演練。感謝您的聆聽！`;
+
+            const payload = {
+                contents: [{ parts: [{ text: script }] }],
+                generationConfig: {
+                    responseModalities: ["AUDIO"],
+                    speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: "Kore" } } }
+                },
+                model: "gemini-2.5-flash-preview-tts"
+            };
+
+            try {
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                const part = json?.candidates?.[0]?.content?.parts?.[0];
+                const audioData = part?.inlineData?.data;
+                const mimeType = part?.inlineData?.mimeType || "audio/L16;rate=24000";
+                if (!audioData) throw new Error(json?.error?.message || '未收到語音資料');
+
+                const rateMatch = mimeType.match(/rate=(\d+)/);
+                const sampleRate = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+                const pcm16 = new Int16Array(base64ToArrayBuffer(audioData));
+                currentLabAudioBlob = pcmToWav(pcm16, sampleRate);
+                currentLabAudioUrl = URL.createObjectURL(currentLabAudioBlob);
+
+                player.src = currentLabAudioUrl;
+                player.classList.remove('hidden');
+                btnSave.classList.remove('hidden');
+                btnDl.classList.remove('hidden');
+                statusEl.textContent = `🎉 「${modeLabel}」語音生成完成！可直接播放、下載 WAV 或存至雲端 Storage。`;
+                player.play().catch(() => {});
+                showToast(`已生成案例「${modeLabel}」語音解說！`);
+            } catch (err) {
+                console.error('Lab TTS error:', err);
+                statusEl.textContent = '生成失敗：' + err.message;
+                showToast('AI 語音生成失敗，請確認 API Key 是否有效。');
+            } finally {
+                btnGen.disabled = false;
+                btnGen.innerHTML = `<i class="ph-bold ph-arrows-clockwise"></i> <span>重新生成${modeLabel}</span>`;
+            }
+        }
+
+        async function saveLabAudioToCloud() {
+            if (!currentAnalysis || !currentLabAudioBlob) {
+                showToast('請先生成語音後再上傳至雲端！');
+                return;
+            }
+            // 若案例尚未儲存，先自動儲存案例到 Firestore
+            if (!currentAnalysis.id) {
+                await saveCurrentCaseToCloud();
+                if (!currentAnalysis.id) return;
+            }
+            const btnSave = document.getElementById('btn-save-lab-audio-cloud');
+            const statusEl = document.getElementById('lab-audio-status');
+            const modeLabel = currentLabAudioMode === 'deep' ? '深入探索' : '快速摘要';
+            btnSave.disabled = true;
+            btnSave.innerHTML = `<i class="ph-bold ph-spinner animate-spin"></i> <span>上傳中...</span>`;
+            statusEl.textContent = `正在將「${modeLabel}」WAV 語音上傳至 Firebase Storage...`;
+
+            try {
+                const cloudUrl = await window.uploadCaseAudioToCloud(currentAnalysis.id, currentLabAudioMode, currentLabAudioBlob);
+                if (cloudUrl) {
+                    currentLabAudioUrl = cloudUrl;
+                    if (currentLabAudioMode === 'deep') currentAnalysis.audioDeepUrl = cloudUrl;
+                    else currentAnalysis.audioSummaryUrl = cloudUrl;
+                    const idx = savedCases.findIndex(c => c.id === currentAnalysis.id);
+                    if (idx >= 0) savedCases[idx] = { ...currentAnalysis };
+                    renderLabCases();
+                    btnSave.classList.add('hidden');
+                    statusEl.textContent = `✅ 「${modeLabel}」語音已存至雲端 Storage！下次打開案例可直接播放。`;
+                    showToast('語音解說已成功存至雲端 Storage！');
+                }
+            } catch (err) {
+                console.error('Case audio upload error:', err);
+                statusEl.textContent = '上傳失敗：' + (err.message || '請確認 Storage Rules 已允許寫入 case-audio/ 路徑。');
+                showToast('雲端上傳失敗，建議先下載 WAV 保存。');
+            } finally {
+                btnSave.disabled = false;
+                btnSave.innerHTML = `<i class="ph-bold ph-cloud-arrow-up"></i> <span>存至雲端</span>`;
+            }
+        }
+
+        function downloadLabAudio() {
+            if (!currentAnalysis || !currentLabAudioUrl) return;
+            const modeLabel = currentLabAudioMode === 'deep' ? '深入探索' : '快速摘要';
+            const a = document.createElement('a');
+            a.href = currentLabAudioUrl;
+            a.download = `${(currentAnalysis.skillTitle || '案例').replace(/[\\/:*?"<>|]/g, '_')}_${modeLabel}.wav`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            showToast('已開始下載 WAV 語音檔！');
         }
 
         function copyText(str, msg) {
@@ -2230,6 +2683,179 @@ ${stepsList}`;
 
         function updateSkillBadge() {
             document.getElementById('skill-count-badge').textContent = savedSkills.length;
+        }
+
+        // ==========================================
+        // TONY 老師 AI 小助理：開關、字體大中小、左上角拖曳調整大小、即時對話
+        // ==========================================
+        let tonyChatHistory = [];
+        let tonyChatFontSize = 'md';
+
+        function toggleTonyChat() {
+            const panel = document.getElementById('tony-chat-panel');
+            if (!panel) return;
+            const isHidden = panel.classList.contains('hidden');
+            if (isHidden) {
+                panel.classList.remove('hidden');
+                panel.classList.add('flex');
+                const statusEl = document.getElementById('tony-chat-status');
+                if (statusEl) {
+                    statusEl.textContent = getUserApiKey() ? '✅ API Key 已就緒，隨時諮詢' : '⚠️ 尚未設定 API Key（點頂部設定）';
+                }
+                setTimeout(() => document.getElementById('tony-chat-input')?.focus(), 100);
+            } else {
+                panel.classList.add('hidden');
+                panel.classList.remove('flex');
+            }
+        }
+
+        function setTonyChatFont(size) {
+            tonyChatFontSize = size;
+            const msgBox = document.getElementById('tony-chat-messages');
+            const inputEl = document.getElementById('tony-chat-input');
+            const sizeMap = { sm: 'text-xs', md: 'text-sm', lg: 'text-base' };
+            if (msgBox) {
+                msgBox.classList.remove('text-xs', 'text-sm', 'text-base');
+                msgBox.classList.add(sizeMap[size] || 'text-sm');
+            }
+            if (inputEl) {
+                inputEl.classList.remove('text-xs', 'text-sm', 'text-base');
+                inputEl.classList.add(sizeMap[size] || 'text-sm');
+            }
+            ['sm', 'md', 'lg'].forEach(s => {
+                const btn = document.getElementById(`tony-font-${s}`);
+                if (!btn) return;
+                btn.className = s === size
+                    ? 'px-1.5 py-0.5 rounded-md bg-limeglow-300 text-forest-900 transition-all'
+                    : 'px-1.5 py-0.5 rounded-md text-white/70 hover:text-white transition-all';
+            });
+        }
+
+        // 左上方拖曳調整對話框大小（支援滑鼠與觸控）
+        (function initTonyChatResize() {
+            const handle = document.getElementById('tony-resize-handle');
+            const panel = document.getElementById('tony-chat-panel');
+            if (!handle || !panel) return;
+
+            let isResizing = false;
+            let startX = 0, startY = 0, startW = 0, startH = 0;
+
+            const startResize = (clientX, clientY) => {
+                isResizing = true;
+                const rect = panel.getBoundingClientRect();
+                startX = clientX;
+                startY = clientY;
+                startW = rect.width;
+                startH = rect.height;
+                document.body.style.userSelect = 'none';
+            };
+
+            const doResize = (clientX, clientY) => {
+                if (!isResizing) return;
+                const dx = startX - clientX; // 往左拉變寬
+                const dy = startY - clientY; // 往上拉變高
+                const maxW = window.innerWidth * 0.92;
+                const maxH = window.innerHeight * 0.82;
+                const newW = Math.min(maxW, Math.max(300, startW + dx));
+                const newH = Math.min(maxH, Math.max(360, startH + dy));
+                panel.style.width = `${newW}px`;
+                panel.style.height = `${newH}px`;
+            };
+
+            const stopResize = () => {
+                if (!isResizing) return;
+                isResizing = false;
+                document.body.style.userSelect = '';
+            };
+
+            handle.addEventListener('mousedown', (e) => {
+                e.preventDefault();
+                startResize(e.clientX, e.clientY);
+            });
+            window.addEventListener('mousemove', (e) => doResize(e.clientX, e.clientY));
+            window.addEventListener('mouseup', stopResize);
+
+            handle.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    startResize(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (isResizing && e.touches.length === 1) {
+                    doResize(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+            window.addEventListener('touchend', stopResize);
+        })();
+
+        function appendTonyMessage(role, text) {
+            const box = document.getElementById('tony-chat-messages');
+            if (!box) return;
+            const safeText = (text || '')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/\n/g, '<br/>');
+            const wrapper = document.createElement('div');
+            if (role === 'user') {
+                wrapper.className = 'flex items-start justify-end gap-2';
+                wrapper.innerHTML = `<div class="bg-forest-900 text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 max-w-[85%] leading-relaxed shadow-sm">${safeText}</div>`;
+            } else {
+                wrapper.className = 'flex items-start gap-2.5';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-forest-900 text-limeglow-300 flex items-center justify-center text-xs font-bold shrink-0">T</div>
+                    <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-forest-900 max-w-[85%] leading-relaxed shadow-sm">${safeText}</div>
+                `;
+            }
+            box.appendChild(wrapper);
+            box.scrollTop = box.scrollHeight;
+            return wrapper;
+        }
+
+        async function sendTonyChatMessage(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('tony-chat-input');
+            const btn = document.getElementById('tony-chat-send-btn');
+            const msg = (input.value || '').trim();
+            if (!msg) return;
+
+            const apiKey = getUserApiKey();
+            if (!apiKey) {
+                showToast('請先設定您的個人 Gemini API Key 才能與小助理對話喔！');
+                openApiKeyModal();
+                return;
+            }
+
+            input.value = '';
+            appendTonyMessage('user', msg);
+            tonyChatHistory.push({ role: 'user', parts: [{ text: msg }] });
+
+            const loadingNode = appendTonyMessage('assistant', '思考中，請稍候...');
+            btn.disabled = true;
+
+            try {
+                const payload = {
+                    contents: tonyChatHistory.slice(-12),
+                    systemInstruction: {
+                        parts: [{ text: '你是「TONY 老師 AI 小助理」，熟悉密涅瓦大學（Minerva University）的四大核心能力與 24 種代表性 HCs（#evidencebased, #fallacies, #rightproblem, #constraints, #breakitdown, #multipleagents, #audience, #thesis 等）。請用親切、專業、條理分明的台灣繁體中文回答學員提問，並適時引用對應的 #HC 標籤與引導提問。' }]
+                    }
+                };
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-4-helium:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const json = await res.json();
+                const reply = json?.candidates?.[0]?.content?.parts?.[0]?.text || json?.error?.message || '暫時無法取得回覆，請稍後再試。';
+                loadingNode.remove();
+                appendTonyMessage('assistant', reply);
+                tonyChatHistory.push({ role: 'model', parts: [{ text: reply }] });
+            } catch (err) {
+                loadingNode.remove();
+                appendTonyMessage('assistant', '連線失敗，請檢查您的 Gemini API Key 或網路狀態後再試。');
+            } finally {
+                btn.disabled = false;
+                input.focus();
+            }
         }
 
         function renderSkills() {
